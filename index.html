@@ -1,146 +1,132 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>謝彥宇 | 個人網站</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#EAE8E3">
+  <meta name="description" content="Antigravity AI 開發團隊公開進度儀表板，呈現主力專案里程碑、團隊角色分工與脫敏模型配額快照。">
+  <title>Antigravity AI 開發團隊｜進度儀表板</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3.5' fill='%23F5F4F0'/%3E%3Cg fill='none' stroke='%231D1D1F' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='2.5' width='4.25' height='4.25' rx='0.8'/%3E%3Crect x='9.25' y='2.5' width='4.25' height='4.25' rx='0.8'/%3E%3Crect x='2.5' y='9.25' width='4.25' height='4.25' rx='0.8'/%3E%3C/g%3E%3Ccircle cx='11.375' cy='11.375' r='2.1' fill='none' stroke='%2328587B' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-    <header>
-        <nav>
-            <div class="logo">Yen-Yu Hsieh</div>
-            <ul class="nav-links">
-                <li><a href="#about">關於我</a></li>
-                <li><a href="#skills">專業技能</a></li>
-                <li><a href="#projects">專案成就</a></li>
-                <li><a href="#education">學歷與榮譽</a></li>
-            </ul>
-        </nav>
-    </header>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
 
-    <section id="hero">
-        <div class="hero-content">
-            <h1>你好，我是 <span>謝彥宇</span></h1>
-            <h2>AI工程師 / 電腦視覺工程師</h2>
-            <p>國立臺灣科技大學電子所碩士生，專注於自駕車領域、機器學習與多模態 3D 物件偵測。具備 ARTC 產學合作實務經驗。</p>
-            <div class="social-links">
-                <a href="https://pda.104.com.tw/profile/share/5g3F2bSDWm7OqZIxCNHWJEiZG8B7SDWq" target="_blank" title="104履歷"><i class="fas fa-briefcase"></i></a>
-                <a href="#" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-                <a href="#" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            </div>
-            <a href="#about" class="btn">了解更多</a>
+  <header class="telemetry-header">
+    <div class="container telemetry-header__inner">
+      <div class="telemetry-brand">
+        <span class="telemetry-brand__mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.25" y="2.25" width="4.5" height="4.5" rx="1"></rect>
+            <rect x="9.25" y="2.25" width="4.5" height="4.5" rx="1"></rect>
+            <rect x="2.25" y="9.25" width="4.5" height="4.5" rx="1"></rect>
+            <circle cx="11.5" cy="11.5" r="2.25"></circle>
+          </svg>
+        </span>
+        <h1 id="team-name" class="telemetry-brand__title">Antigravity AI 開發團隊</h1>
+      </div>
+
+      <div class="telemetry-meta" aria-label="快照同步資訊">
+        <div class="telemetry-meta__sync">
+          <span class="telemetry-meta__label">最後同步</span>
+          <time id="synced-at" class="telemetry-meta__time mono-num">—</time>
         </div>
+        <span class="meta-tag">公開安全快照</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container dashboard-main">
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden>
+      <div class="status-banner__content">
+        <span class="status-banner__icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="8" r="6"></circle>
+            <line x1="8" y1="5" x2="8" y2="8.5"></line>
+            <circle cx="8" cy="11" r="0.5" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <p id="status-banner-message" class="status-banner__message"></p>
+      </div>
+      <button id="retry-load-btn" class="action-btn" type="button">重新讀取</button>
+    </div>
+
+    <section id="projects-section" class="dashboard-section" aria-labelledby="projects-heading">
+      <div class="section-header">
+        <h2 id="projects-heading" class="section-title">進行中專案</h2>
+        <span id="projects-count" class="section-meta mono-num">載入中…</span>
+      </div>
+      <div id="projects-container" class="projects-stack">
+        <div class="panel state-box" role="status">
+          <p class="state-box__title">正在讀取專案進度快照</p>
+          <p class="state-box__desc">系統正從公開靜態資料載入最新里程碑資訊。</p>
+        </div>
+      </div>
     </section>
 
-    <!-- 關於我 -->
-    <section id="about" class="container">
-        <h2 class="section-title">關於我</h2>
-        <div class="about-content">
-            <p>
-                我目前就讀於國立臺灣科技大學電子工程系碩士班。在學期間深入研究機器學習、電腦視覺和人工智慧的實務應用，
-                特別專注在自動駕駛領域中的雷達與影像之多模態 3D 物件偵測任務。
-            </p>
-            <p>
-                我也負責並完成了為期一年的 ARTC 車輛研究測試中心委託學案，主導了意圖預判模型的開發與整合。
-                未來期望能擔任 AI 工程師或電腦視覺工程師，持續發揮對新技術的熱情。
-            </p>
+    <section id="quota-section" class="dashboard-section" aria-labelledby="quota-heading">
+      <div class="panel quota-panel">
+        <div class="quota-panel__header">
+          <div class="quota-panel__title-group">
+            <h2 id="quota-heading" class="section-title">模型配額快照</h2>
+            <span id="quota-source" class="meta-tag mono-num" translate="no">agy usage --json</span>
+          </div>
+          <div class="quota-panel__meta">
+            <time id="quota-synced-at" class="quota-panel__time mono-num">—</time>
+            <span id="quota-status-badge" class="status-pill status-pill--neutral">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-pill__text">讀取中…</span>
+            </span>
+          </div>
         </div>
+        <div id="quota-body" class="quota-panel__body">
+          <div class="recessed-box" role="status">
+            <p class="recessed-box__title">正在讀取配額狀態</p>
+            <p class="recessed-box__desc">配額容器已備妥，等待載入公開脫敏快照。</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- 專業技能 -->
-    <section id="skills" class="bg-light">
-        <div class="container">
-            <h2 class="section-title">專業技能</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <i class="fas fa-code"></i>
-                    <h3>程式語言與框架</h3>
-                    <p>Python, PyTorch, C/C++</p>
-                </div>
-                <div class="skill-card">
-                    <i class="fas fa-tools"></i>
-                    <h3>開發工具與環境</h3>
-                    <p>Docker, Linux, ROS2</p>
-                </div>
-                <div class="skill-card">
-                    <i class="fas fa-brain"></i>
-                    <h3>領域知識</h3>
-                    <p>機器學習, 電腦視覺, 人工智慧, 3D物件偵測, 多模態感測融合</p>
-                </div>
-            </div>
+    <section id="roles-section" class="dashboard-section" aria-labelledby="roles-heading">
+      <div class="section-header">
+        <h2 id="roles-heading" class="section-title">團隊角色分工</h2>
+        <span id="roles-count" class="section-meta mono-num">載入中…</span>
+      </div>
+      <div id="roles-grid" class="roles-grid">
+        <div class="panel state-box state-box--span" role="status">
+          <p class="state-box__title">正在讀取角色狀態</p>
+          <p class="state-box__desc">將呈現四位核心角色之目前焦點與待辦事項。</p>
         </div>
+      </div>
     </section>
 
-    <!-- 專案成就 -->
-    <section id="projects" class="container">
-        <h2 class="section-title">專案成就</h2>
-        <div class="project-card">
-            <div class="project-info">
-                <h3>影像AI模型與4D雷達融合之前方物件偵測與意圖預判</h3>
-                <span class="project-date">2025/2 - 2025/12 (ARTC 委託學案)</span>
-                <p>此專案主要開發基於 4D 毫米波雷達與 RGB 影像之多模態感知系統，應用於 ADAS 與自駕車之前方環境感知。</p>
-                <ul>
-                    <li>以 ROS2 為核心架構，整合相機、雷達與光達資料</li>
-                    <li>完成資料同步、校正與可視化流程，負責意圖預測模型之開發與整合</li>
-                    <li>建構完整資料標註與模型訓練流程</li>
-                    <li>模型在測試資料上達到 80% 以上之預測準確率</li>
-                </ul>
-            </div>
-        </div>
+    <section id="activity-section" class="dashboard-section" aria-labelledby="activity-heading">
+      <div class="section-header">
+        <h2 id="activity-heading" class="section-title">近期動態</h2>
+        <span id="activity-count" class="section-meta mono-num">載入中…</span>
+      </div>
+      <div class="panel activity-panel">
+        <ol id="activity-list" class="activity-list">
+          <li class="activity-empty">正在讀取近期團隊動態</li>
+        </ol>
+      </div>
     </section>
+  </main>
 
-    <!-- 學歷與榮譽 -->
-    <section id="education" class="bg-light">
-        <div class="container">
-            <h2 class="section-title">學歷、研究與榮譽</h2>
-            
-            <div class="edu-grid">
-                <!-- 學歷 -->
-                <div class="edu-col">
-                    <h3><i class="fas fa-graduation-cap"></i> 學歷</h3>
-                    <ul class="timeline">
-                        <li>
-                            <div class="date">2025/9 - 2027/6</div>
-                            <div class="title">國立臺灣科技大學</div>
-                            <div class="desc">電子工程系碩士班</div>
-                        </li>
-                        <li>
-                            <div class="date">2021/9 - 2025/6</div>
-                            <div class="title">國立臺灣科技大學</div>
-                            <div class="desc">電子工程系 (學士)</div>
-                        </li>
-                    </ul>
-                </div>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__note">僅顯示經公開安全白名單過濾的專案進度、角色待辦與脫敏配額摘要，不含內部記憶檔與任何憑證。</p>
+      <p class="site-footer__meta mono-num">
+        <span translate="no">Schema</span>
+        <span id="schema-version">—</span>
+      </p>
+    </div>
+  </footer>
 
-                <!-- 發表與獲獎 -->
-                <div class="edu-col">
-                    <h3><i class="fas fa-trophy"></i> 研究發表與獲獎</h3>
-                    <ul class="timeline">
-                        <li>
-                            <div class="date">發表中</div>
-                            <div class="title">IEEE Systems Journal (SCI 期刊)</div>
-                            <div class="desc">TBD</div>
-                        </li>
-                        <li>
-                            <div class="date">國際會議</div>
-                            <div class="title">ICCE-Taiwan 2026</div>
-                            <div class="desc">Enhancing Camera-Radar Perception via Explicit BEV Alignment and Fusion</div>
-                        </li>
-                        <li>
-                            <div class="date">獎項</div>
-                            <div class="title">學業優秀獎學金與書卷獎</div>
-                            <div class="desc">國立臺灣科技大學 - 電子研究所碩士優秀獎學金 (114學年度) <br> 國立臺灣科技大學 - 書卷獎 (112學年度第2學期)</div>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <p>&copy; 2026 Yen-Yu Hsieh. All rights reserved.</p>
-    </footer>
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>

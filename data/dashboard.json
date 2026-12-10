@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "1.0",
+  "syncedAt": "2026-12-10T17:25:30Z",
+  "updatedAt": "2026-12-11T01:25:00+08:00",
+  "teamName": "Antigravity AI 開發團隊",
+  "quota": {
+    "source": "agy usage --json",
+    "status": "ok",
+    "configured": true,
+    "lastSyncedAt": "2026-12-10T17:25:30Z",
+    "models": [
+      {
+        "id": "gemini-weekly",
+        "group": "Gemini Models",
+        "name": "Weekly Limit Remaining",
+        "window": "weekly",
+        "remainingPct": 85.9,
+        "resetAt": "2026-12-17T14:25:33Z"
+      },
+      {
+        "id": "gemini-5h",
+        "group": "Gemini Models",
+        "name": "Five Hour Limit Remaining",
+        "window": "5h",
+        "remainingPct": 54.9,
+        "resetAt": "2026-12-10T19:25:33Z"
+      },
+      {
+        "id": "3p-weekly",
+        "group": "Claude and GPT models",
+        "name": "Weekly Limit Remaining",
+        "window": "weekly",
+        "remainingPct": 50,
+        "resetAt": "2026-12-17T16:58:25Z"
+      },
+      {
+        "id": "3p-5h",
+        "group": "Claude and GPT models",
+        "name": "Five Hour Limit Remaining",
+        "window": "5h",
+        "remainingPct": 0,
+        "resetAt": "2026-12-10T21:58:25Z"
+      }
+    ],
+    "note": "已透過本機 agy CLI 更新配額快照"
+  },
+  "roles": [
+    {
+      "id": "tech-lead",
+      "name": "Tech Lead / AI 開發顧問",
+      "status": "ready",
+      "currentFocus": "AI 團隊進度儀表板 v1 已完成同步與部署上線，待命規劃下一階段目標",
+      "upcomingTasks": [
+        "向使用者彙報 v1 上線成果與線上預覽連結",
+        "確認下一階段專案優先順序與無人值守自動化排程規劃"
+      ],
+      "skills": []
+    },
+    {
+      "id": "builder",
+      "name": "程式工程師 / Builder",
+      "status": "ready",
+      "currentFocus": "已完成儀表板 v1 全部四個切片（同步腳本、核心骨架、雙群組四桶配額倒數與發佈部署）",
+      "upcomingTasks": [
+        "維護 sync_dashboard.py 公開安全同步管線與回歸測試",
+        "待命承接下一個專案或儀表板 v2 增量功能"
+      ],
+      "skills": [
+        "test-driven-development",
+        "systematic-debugging",
+        "verification-before-completion"
+      ]
+    },
+    {
+      "id": "qa",
+      "name": "獨立檢查者 / QA",
+      "status": "ready",
+      "currentFocus": "已完成儀表板 v1 三道獨立把關與上線前終審（PASS，14/14 測試全過、零 Console 錯誤）",
+      "upcomingTasks": [
+        "持續抽查 GitHub Pages 線上渲染與公開快照安全白名單",
+        "待命審查下一個專案之模組切片"
+      ],
+      "skills": [
+        "verification-before-completion",
+        "systematic-debugging",
+        "web-design-guidelines"
+      ]
+    },
+    {
+      "id": "designer",
+      "name": "美術設計 / UI/UX",
+      "status": "ready",
+      "currentFocus": "已完成 Apple × MUJI 柔和灰白視覺系統與 unslop 9-Pass 全頁打磨驗收",
+      "upcomingTasks": [
+        "維護低眩光暖霧紙灰設計規範與繁體中文排版準則",
+        "待命協助下一個產品介面視覺設計與 Redline 審查"
+      ],
+      "skills": [
+        "frontend-design",
+        "unslop",
+        "web-design-guidelines"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "team-dashboard",
+      "name": "AI 團隊進度儀表板",
+      "repo": "tommy911108/tommy911108.github.io",
+      "url": "https://tommy911108.github.io",
+      "status": "completed",
+      "progress": 100,
+      "envTier": "tier-1-static",
+      "summary": "架設於 GitHub Pages 的個人戰情儀表板，採 Apple × MUJI 柔和灰白風格，顯示進行中專案、四角色待辦與即時 Antigravity 配額快照。",
+      "milestones": [
+        {
+          "title": "團隊結構化狀態源建立（status.json）",
+          "done": true
+        },
+        {
+          "title": "連接 tommy911108.github.io 本地倉庫",
+          "done": true
+        },
+        {
+          "title": "Builder 架構提案與進度同步腳本實作",
+          "done": true
+        },
+        {
+          "title": "儀表板前端模組開發與 Token 模組實作",
+          "done": true
+        },
+        {
+          "title": "Designer unslop 打磨與 QA 驗收上線",
+          "done": true
+        }
+      ]
+    }
+  ],
+  "recentActivity": [
+    {
+      "timestamp": "2026-12-11T01:25:00+08:00",
+      "actor": "builder",
+      "summary": "完成 team-dashboard 切片 4 同步發佈：更新最新脫敏快照並推送 v1 至 tommy911108.github.io 上線"
+    },
+    {
+      "timestamp": "2026-12-11T01:24:00+08:00",
+      "actor": "qa",
+      "summary": "上線前終審通過（PASS）：14/14 單元測試全綠、三種視窗零 Console 錯誤與零水平溢位、公開白名單零外洩"
+    },
+    {
+      "timestamp": "2026-12-11T01:22:00+08:00",
+      "actor": "designer",
+      "summary": "完成 Apple × MUJI 儀表板 unslop 9-Pass 視覺打磨：CJK 等寬混排、配額軌零漂移對齊與無障礙精修"
+    },
+    {
+      "timestamp": "2026-12-11T01:16:00+08:00",
+      "actor": "qa",
+      "summary": "獨立審查切片 3（配額雙群組四桶與即時倒數）通過（PASS）：8 組邊界降級與跨零不負數實測全數達標"
+    },
+    {
+      "timestamp": "2026-12-11T01:08:00+08:00",
+      "actor": "builder",
+      "summary": "完成切片 2 與切片 3 原生靜態前端開發（核心骨架、2×2 角色矩陣、雙群組四配額桶與即時倒數）並通過 QA 審查"
+    },
+    {
+      "timestamp": "2026-12-11T00:45:00+08:00",
+      "actor": "qa",
+      "summary": "獨立審查 team-dashboard 切片 1 通過（PASS）：14 項單元測試全過、白名單過濾與 agy 降級機制驗證無誤"
+    },
+    {
+      "timestamp": "2026-12-11T00:42:00+08:00",
+      "actor": "builder",
+      "summary": "完成切片 1 公開安全同步腳本（sync_dashboard.py）與 TDD 單元測試，成功對接 agy CLI 產出 dashboard.json"
+    },
+    {
+      "timestamp": "2026-12-11T00:38:00+08:00",
+      "actor": "designer",
+      "summary": "完成 Apple × MUJI 柔和灰白設計系統與完整 WCAG AA 色票 / CJK 排版 Tokens 定稿"
+    }
+  ]
+}
