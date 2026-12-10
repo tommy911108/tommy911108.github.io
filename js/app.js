@@ -1,3 +1,4 @@
+import { createProjectDetailModal } from "./projectDetailModal.js";
 import { createQuotaWidget } from "./quotaWidget.js";
 import {
   renderActivity,
@@ -8,7 +9,7 @@ import {
   updateStatusPill,
 } from "./renderers.js";
 
-const DASHBOARD_DATA_URL = "./data/dashboard.json";
+const DASHBOARD_DATA_URL = new URL("../data/dashboard.json", import.meta.url);
 
 const dom = {
   teamName: document.getElementById("team-name"),
@@ -27,6 +28,13 @@ const dom = {
   activityCount: document.getElementById("activity-count"),
   activityList: document.getElementById("activity-list"),
   schemaVersion: document.getElementById("schema-version"),
+  detailDialog: document.getElementById("project-detail-dialog"),
+  detailTitle: document.getElementById("detail-dialog-title"),
+  detailVersion: document.getElementById("detail-dialog-version"),
+  detailStatus: document.getElementById("detail-dialog-status"),
+  detailProgress: document.getElementById("detail-dialog-progress"),
+  detailBody: document.getElementById("detail-dialog-body"),
+  detailCloseBtn: document.getElementById("detail-dialog-close"),
 };
 
 const quotaWidget = createQuotaWidget({
@@ -34,6 +42,16 @@ const quotaWidget = createQuotaWidget({
   sourceEl: dom.quotaSource,
   syncedAtEl: dom.quotaSyncedAt,
   statusBadgeEl: dom.quotaStatusBadge,
+});
+
+const projectDetailModal = createProjectDetailModal({
+  dialog: dom.detailDialog,
+  titleEl: dom.detailTitle,
+  versionEl: dom.detailVersion,
+  statusEl: dom.detailStatus,
+  progressEl: dom.detailProgress,
+  bodyEl: dom.detailBody,
+  closeBtn: dom.detailCloseBtn,
 });
 
 /**
@@ -186,7 +204,11 @@ async function loadDashboard() {
       teamNameEl: dom.teamName,
       syncedAtEl: dom.syncedAt,
     });
-    renderProjects(dom.projectsContainer, payload.projects, dom.projectsCount);
+    renderProjects(dom.projectsContainer, payload.projects, dom.projectsCount, {
+      onSelectProject: (project, triggerEl) => {
+        projectDetailModal.open(project, triggerEl);
+      },
+    });
     quotaWidget.render(payload.quota);
     renderRoles(dom.rolesGrid, payload.roles, dom.rolesCount);
     renderActivity(dom.activityList, payload.recentActivity, dom.activityCount);

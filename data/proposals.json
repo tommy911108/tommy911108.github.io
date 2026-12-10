@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0",
+  "syncedAt": "2026-12-10T18:33:18Z",
+  "updatedAt": "2026-12-11T02:12:00+08:00",
+  "maxActiveProposals": 3,
+  "proposals": [
+    {
+      "id": "quiet-shelf-local-reader",
+      "title": "靜閱手帖：本機優先離線閱讀器與每日靜心晨報",
+      "stage": "proposed",
+      "category": "知識管理與個人閱讀工具",
+      "scale": "中型（2–4週）",
+      "envTier": "tier-2-conda",
+      "createdAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "oneLiner": "免架站、零演算法的本機優先離線閱讀與每日晨報工具，將收藏文章與精選 RSS 封存為標準 Markdown，並編譯為 Apple × MUJI 低眩光繁中靜態閱讀介面。",
+      "problem": "Omnivore 雲端服務於 2024 年 11 月底關閉、Mozilla Pocket 亦於 2025 年 7 月停運並結束匯出窗口，暴露雲端稍後閱讀工具高度仰賴廠商存續與資料鎖定的結構風險。現有替代方案存在明顯斷層：Readwise Reader 功能完整但屬封閉付費雲端（年繳約 9.99 美元／月、月繳約 12.99 美元）；Wallabag 與 Karakeep 雖可自架，卻需維運多容器資料庫、搜尋引擎或反向代理設定，對只想安靜閱讀的使用者造成系統維運疲勞；Readeck 雖較輕量仍須常駐伺服器；而 Obsidian Web Clipper 雖能落地 Markdown，卻缺乏專注閱讀佇列與有限量每日精選體驗。繁中知識工作者缺少一款免架站、資料 100% 歸己所有且具備護眼排版質感的離線閱讀工作台。",
+      "teamFit": "本題精準發揮本團隊三項優勢：一、資料擷取與編譯引擎以 Python（Conda 隔離）搭配 trafilatura 與標準 Markdown／SQLite 索引實作，可自然切分為「抓取與匯入 → 靜態閱讀器編譯 → 離線搜尋與劃線匯出」3 個小步切片並全程 TDD；二、輸出為零建置依賴的純靜態 HTML／CSS／JS 閱讀器，正中本團隊 Apple × MUJI 低眩光灰白與繁體中文閱讀排版強項；三、QA 可直接透過單元測試與無頭瀏覽器驗證跨裝置繁中行距、鍵盤導覽與離線降級品質。",
+      "mvpScope": [
+        "本機抓取與遷移匯入引擎（Python CLI）：支援貼上 URL、匯入精選 OPML／RSS，以及 Pocket／Omnivore 匯出檔遷移，擷取潔淨正文與中繼資料並存為具 YAML Frontmatter 的標準 Markdown 檔。",
+        "有限量「每日晨報」與離線書架靜態編譯器：產出純靜態 Apple × MUJI 低眩光繁中閱讀介面，採每日固定刊期與未讀／已讀佇列，徹底去除演算法推薦與無限捲動。",
+        "離線全文檢索與劃線筆記匯出：前端提供即時關鍵字、標籤與來源篩選，支援閱讀時劃線摘錄並一鍵匯出標準 Markdown（相容 Obsidian 或 Git 備份）。",
+        "解析容錯與多視窗 QA 驗收：內建擷取失敗保留摘要與原文連結的降級機制，搭配解析邊界單元測試與無頭瀏覽器桌面／行動端排版驗收。"
+      ],
+      "risks": [
+        "付費牆或高度動態渲染網站抓取不完整：MVP 聚焦公開技術文章、部落格與 RSS；遇擷取殘缺時降級保存中繼資料與原文連結，不引入常駐重型瀏覽器爬蟲以守住輕量免維運定位。",
+        "無伺服器架構的跨裝置同步限制：靜態輸出不內建雲端後端；緩解做法為採用純檔案目錄與可匯出／匯入的輕量閱讀狀態 JSON，讓使用者自由結合既有同步硬碟、Git 或私人靜態頁託管。",
+        "與 Readeck、Obsidian Web Clipper 定位混淆：清楚聚焦「零架站靜態編譯＋有限量每日晨報＋護眼繁中閱讀體驗」差異化組合，克制功能膨脹，不做通用書籤庫或重型筆記軟體。"
+      ],
+      "openQuestions": [],
+      "decisionNote": "",
+      "sources": [
+        {
+          "title": "Mozilla Support：Pocket is saying goodbye（官方停服與匯出說明）",
+          "url": "https://support.mozilla.org/kb/pocket-is-saying-goodbye-what-you-need-to-know"
+        },
+        {
+          "title": "GitHub：omnivore-app/omnivore（開源稍後閱讀專案庫）",
+          "url": "https://github.com/omnivore-app/omnivore"
+        },
+        {
+          "title": "Readwise 官方定價（雲端訂閱競品基準）",
+          "url": "https://readwise.io/pricing"
+        }
+      ]
+    },
+    {
+      "id": "agent-rules-budget-auditor",
+      "title": "AI 開發規則稽核與 Context 預算檢測器",
+      "stage": "incubating",
+      "category": "開發者工具與 AI 工程治理",
+      "scale": "小型（1–2週）",
+      "envTier": "tier-2-conda",
+      "createdAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "oneLiner": "針對多 AI 程式代理專案的本機規則稽核 CLI 與靜態報表工具，自動盤點規則漂移、Context Token 負擔與意外機密外洩風險。",
+      "problem": "開發者常在同一專案並用多種 AI 程式代理，使根目錄堆積 AGENTS.md、CLAUDE.md、Cursor 規則檔與 Copilot 指引等多套設定。雖然 AGENTS.md 已成為跨工具開放標準，且社群已有 rulesync 等同步工具，但實務仍缺乏「稽核與 Context 預算瘦身」視角：過長或全域套用的規則會在每次代理循環重複注入，默默耗盡 Token 額度並造成指令衝突，同時也容易在規則檔與 MCP 設定中意外混入本機路徑或敏感憑證。目前屬上半場方向孵化，待下一輪深挖現有 linter 生態缺口後決定是否推進正式提案。",
+      "teamFit": "本團隊日常即採多代理協作，對規則治理與配額控管有第一手真實需求；以 Python（Conda 隔離）實作可零 Node 相依運行於本機與 CI，並能結合本團隊既有的敏感字串掃描與 Apple × MUJI 靜態報表設計能力，輸出直觀可行動的健檢畫面。",
+      "mvpScope": [
+        "多格式 AI 規則盤點：自動掃描專案內 AGENTS.md、CLAUDE.md、Cursor 與 Copilot 規則檔，整理載入範圍與重複段落。",
+        "Context Token 預算估算與瘦身提示：估算各規則常駐注入的 Token 占比，標示過長區塊、失效檔案引用與潛在衝突。",
+        "隱私防線掃描與靜態健檢報告：檢測規則檔內誤植的憑證、Email 或絕對路徑，輸出終端摘要與離線單檔 HTML 報表。"
+      ],
+      "risks": [
+        "AI 代理設定規格演進快速：各家工具檔案路徑與語法仍在變動，需採可插拔解析器設計避免硬編碼過快過時。",
+        "與既有同步／檢查工具功能重疊：若 rulesync 或官方內建檢查指令短期內補齊預算與衝突稽核，需重新校準差異化切入點。"
+      ],
+      "openQuestions": [
+        "競品深挖：rulesync 與近期開源 AI 規則 linter 是否已覆蓋 Token 預算分析、跨檔衝突偵測與敏感資訊掃描？應聚焦「唯讀稽核報表」還是兼做「自動同步」？",
+        "核心場景排序：MVP 應優先服務「個人多工具切換開發者的本機瘦身報表」，還是「團隊 CI／Pre-commit 自動門禁檢查」？",
+        "Token 估算精度取捨：跨 Claude、Gemini、GPT 不同模型 Tokenizer 時，採輕量啟發式估算與自訂預算門檻是否已足夠實用，免去引入沉重模型相依套件？"
+      ],
+      "decisionNote": "",
+      "sources": [
+        {
+          "title": "AGENTS.md 官方開放規格（AI 程式代理統一指引）",
+          "url": "https://agents.md/"
+        },
+        {
+          "title": "GitHub：dyoshikawa/rulesync（多工具 AI 規則同步 CLI）",
+          "url": "https://github.com/dyoshikawa/rulesync"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#EAE8E3">
+  <meta name="description" content="Antigravity AI 開發團隊公開提案庫，收錄兩階段市場調研產出之正式提案、孵化種子與決策備案紀錄。">
+  <title>Antigravity AI 開發團隊｜提案庫</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3.5' fill='%23F5F4F0'/%3E%3Cg fill='none' stroke='%231D1D1F' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='2.5' width='4.25' height='4.25' rx='0.8'/%3E%3Crect x='9.25' y='2.5' width='4.25' height='4.25' rx='0.8'/%3E%3Crect x='2.5' y='9.25' width='4.25' height='4.25' rx='0.8'/%3E%3C/g%3E%3Ccircle cx='11.375' cy='11.375' r='2.1' fill='none' stroke='%2328587B' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <header class="telemetry-header">
+    <div class="container telemetry-header__inner">
+      <div class="telemetry-header__left">
+        <div class="telemetry-brand">
+          <span class="telemetry-brand__mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.25" y="2.25" width="4.5" height="4.5" rx="1"></rect>
+              <rect x="9.25" y="2.25" width="4.5" height="4.5" rx="1"></rect>
+              <rect x="2.25" y="9.25" width="4.5" height="4.5" rx="1"></rect>
+              <circle cx="11.5" cy="11.5" r="2.25"></circle>
+            </svg>
+          </span>
+          <h1 id="team-name" class="telemetry-brand__title">Antigravity AI 開發團隊</h1>
+        </div>
+
+        <nav class="site-nav" aria-label="主導覽">
+          <a class="site-nav__link" href="../dashboard/">總覽</a>
+          <a class="site-nav__link" href="./" aria-current="page">提案庫</a>
+        </nav>
+      </div>
+
+      <div class="telemetry-meta" aria-label="快照同步資訊">
+        <div class="telemetry-meta__sync">
+          <span class="telemetry-meta__label">最後同步</span>
+          <time id="synced-at" class="telemetry-meta__time mono-num">—</time>
+        </div>
+        <span class="meta-tag">公開安全快照</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container dashboard-main">
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden>
+      <div class="status-banner__content">
+        <span class="status-banner__icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="8" r="6"></circle>
+            <line x1="8" y1="5" x2="8" y2="8.5"></line>
+            <circle cx="8" cy="11" r="0.5" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <p id="status-banner-message" class="status-banner__message"></p>
+      </div>
+      <button id="retry-load-btn" class="action-btn" type="button">重新讀取</button>
+    </div>
+
+    <section class="panel proposals-intro" aria-labelledby="proposals-page-heading">
+      <div class="proposals-intro__copy">
+        <h2 id="proposals-page-heading" class="proposals-intro__title">產品提案庫</h2>
+        <p class="proposals-intro__desc">採兩階段市場調研孵化制，僅呈現經公開白名單過濾之提案與研究脈絡；正式提案維持重質不重量，同時進行上限 <span id="max-active-proposals" class="mono-num">3</span> 筆。</p>
+      </div>
+      <dl class="proposals-summary" aria-label="提案階段數量統計">
+        <div class="proposals-summary__item">
+          <dt class="proposals-summary__label">正式提案</dt>
+          <dd id="summary-proposed-count" class="proposals-summary__value mono-num">—</dd>
+        </div>
+        <div class="proposals-summary__item">
+          <dt class="proposals-summary__label">孵化中</dt>
+          <dd id="summary-incubating-count" class="proposals-summary__value mono-num">—</dd>
+        </div>
+        <div class="proposals-summary__item">
+          <dt class="proposals-summary__label">備案與決策</dt>
+          <dd id="summary-archive-count" class="proposals-summary__value mono-num">—</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="proposed-section" class="dashboard-section" aria-labelledby="proposed-heading">
+      <div class="section-header">
+        <h2 id="proposed-heading" class="section-title">正式提案</h2>
+        <span id="proposed-count" class="section-meta mono-num">載入中…</span>
+      </div>
+      <div id="proposed-list" class="proposals-stack">
+        <div class="panel state-box" role="status">
+          <p class="state-box__title">正在讀取正式提案</p>
+          <p class="state-box__desc">系統正從公開提案快照載入最新市場調研成果。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="incubating-section" class="dashboard-section" aria-labelledby="incubating-heading">
+      <div class="section-header">
+        <h2 id="incubating-heading" class="section-title">孵化中</h2>
+        <span id="incubating-count" class="section-meta mono-num">載入中…</span>
+      </div>
+      <div id="incubating-list" class="proposals-stack">
+        <div class="panel state-box" role="status">
+          <p class="state-box__title">正在讀取孵化種子</p>
+          <p class="state-box__desc">系統正載入上半場方向探索與待驗證疑問。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="archive-section" class="dashboard-section" aria-labelledby="archive-heading">
+      <div class="section-header">
+        <h2 id="archive-heading" class="section-title">備案與否決</h2>
+        <span id="archive-count" class="section-meta mono-num">載入中…</span>
+      </div>
+      <div id="archive-list" class="proposals-stack">
+        <div class="panel state-box" role="status">
+          <p class="state-box__title">正在讀取備案與決策紀錄</p>
+          <p class="state-box__desc">此區彙整已核准、暫緩備案與否決之歷史評估。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__note">僅呈現標記為公開且通過敏感過濾之提案摘要，私密構想與內部記憶均留存於團隊總部。</p>
+      <p class="site-footer__meta mono-num">
+        <span translate="no">Schema</span>
+        <span id="schema-version">—</span>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/proposalsApp.js"></script>
+</body>
+</html>

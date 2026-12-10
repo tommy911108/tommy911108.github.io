@@ -4,129 +4,87 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#EAE8E3">
-  <meta name="description" content="Antigravity AI 開發團隊公開進度儀表板，呈現主力專案里程碑、團隊角色分工與脫敏模型配額快照。">
-  <title>Antigravity AI 開發團隊｜進度儀表板</title>
+  <meta http-equiv="refresh" content="0; url=./dashboard/">
+  <title>Antigravity AI 開發團隊｜正在前往進度總覽</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3.5' fill='%23F5F4F0'/%3E%3Cg fill='none' stroke='%231D1D1F' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='2.5' width='4.25' height='4.25' rx='0.8'/%3E%3Crect x='9.25' y='2.5' width='4.25' height='4.25' rx='0.8'/%3E%3Crect x='2.5' y='9.25' width='4.25' height='4.25' rx='0.8'/%3E%3C/g%3E%3Ccircle cx='11.375' cy='11.375' r='2.1' fill='none' stroke='%2328587B' stroke-width='1.5'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="./style.css">
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html,
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: #EAE8E3;
+      color: #1D1D1F;
+      font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    body {
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .redirect-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 24px;
+      border-radius: 16px;
+      background-color: #F5F4F0;
+      border: 1px solid rgba(29, 29, 31, 0.09);
+      box-shadow: 0 1px 2px rgba(29, 29, 31, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .redirect-card__title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      color: #1D1D1F;
+    }
+    .redirect-card__desc {
+      margin: 0;
+      font-size: 14px;
+      color: #514F4B;
+    }
+    .redirect-card__link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-start;
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(29, 29, 31, 0.16);
+      background-color: #FAF9F6;
+      color: #28587B;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .redirect-card__link:hover {
+      color: #1D4360;
+      border-color: #63605A;
+    }
+    .redirect-card__link:focus-visible {
+      outline: 2px solid #28587B;
+      outline-offset: 2px;
+    }
+  </style>
+  <script>
+    window.location.replace("./dashboard/");
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">跳至主要內容</a>
-
-  <header class="telemetry-header">
-    <div class="container telemetry-header__inner">
-      <div class="telemetry-brand">
-        <span class="telemetry-brand__mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2.25" y="2.25" width="4.5" height="4.5" rx="1"></rect>
-            <rect x="9.25" y="2.25" width="4.5" height="4.5" rx="1"></rect>
-            <rect x="2.25" y="9.25" width="4.5" height="4.5" rx="1"></rect>
-            <circle cx="11.5" cy="11.5" r="2.25"></circle>
-          </svg>
-        </span>
-        <h1 id="team-name" class="telemetry-brand__title">Antigravity AI 開發團隊</h1>
-      </div>
-
-      <div class="telemetry-meta" aria-label="快照同步資訊">
-        <div class="telemetry-meta__sync">
-          <span class="telemetry-meta__label">最後同步</span>
-          <time id="synced-at" class="telemetry-meta__time mono-num">—</time>
-        </div>
-        <span class="meta-tag">公開安全快照</span>
-      </div>
-    </div>
-  </header>
-
-  <main id="main-content" class="container dashboard-main">
-    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden>
-      <div class="status-banner__content">
-        <span class="status-banner__icon" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="8" cy="8" r="6"></circle>
-            <line x1="8" y1="5" x2="8" y2="8.5"></line>
-            <circle cx="8" cy="11" r="0.5" fill="currentColor"></circle>
-          </svg>
-        </span>
-        <p id="status-banner-message" class="status-banner__message"></p>
-      </div>
-      <button id="retry-load-btn" class="action-btn" type="button">重新讀取</button>
-    </div>
-
-    <section id="projects-section" class="dashboard-section" aria-labelledby="projects-heading">
-      <div class="section-header">
-        <h2 id="projects-heading" class="section-title">進行中專案</h2>
-        <span id="projects-count" class="section-meta mono-num">載入中…</span>
-      </div>
-      <div id="projects-container" class="projects-stack">
-        <div class="panel state-box" role="status">
-          <p class="state-box__title">正在讀取專案進度快照</p>
-          <p class="state-box__desc">系統正從公開靜態資料載入最新里程碑資訊。</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="quota-section" class="dashboard-section" aria-labelledby="quota-heading">
-      <div class="panel quota-panel">
-        <div class="quota-panel__header">
-          <div class="quota-panel__title-group">
-            <h2 id="quota-heading" class="section-title">模型配額快照</h2>
-            <span id="quota-source" class="meta-tag mono-num" translate="no">agy usage --json</span>
-          </div>
-          <div class="quota-panel__meta">
-            <time id="quota-synced-at" class="quota-panel__time mono-num">—</time>
-            <span id="quota-status-badge" class="status-pill status-pill--neutral">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span class="status-pill__text">讀取中…</span>
-            </span>
-          </div>
-        </div>
-        <div id="quota-body" class="quota-panel__body">
-          <div class="recessed-box" role="status">
-            <p class="recessed-box__title">正在讀取配額狀態</p>
-            <p class="recessed-box__desc">配額容器已備妥，等待載入公開脫敏快照。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="roles-section" class="dashboard-section" aria-labelledby="roles-heading">
-      <div class="section-header">
-        <h2 id="roles-heading" class="section-title">團隊角色分工</h2>
-        <span id="roles-count" class="section-meta mono-num">載入中…</span>
-      </div>
-      <div id="roles-grid" class="roles-grid">
-        <div class="panel state-box state-box--span" role="status">
-          <p class="state-box__title">正在讀取角色狀態</p>
-          <p class="state-box__desc">將呈現四位核心角色之目前焦點與待辦事項。</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="activity-section" class="dashboard-section" aria-labelledby="activity-heading">
-      <div class="section-header">
-        <h2 id="activity-heading" class="section-title">近期動態</h2>
-        <span id="activity-count" class="section-meta mono-num">載入中…</span>
-      </div>
-      <div class="panel activity-panel">
-        <ol id="activity-list" class="activity-list">
-          <li class="activity-empty">正在讀取近期團隊動態</li>
-        </ol>
-      </div>
-    </section>
+  <main class="redirect-card">
+    <h1 class="redirect-card__title">正在前往團隊進度總覽…</h1>
+    <p class="redirect-card__desc">若瀏覽器未自動導向，請點擊下方按鈕開啟儀表板總覽頁。</p>
+    <a class="redirect-card__link" href="./dashboard/">前往進度總覽</a>
   </main>
-
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <p class="site-footer__note">僅顯示經公開安全白名單過濾的專案進度、角色待辦與脫敏配額摘要，不含內部記憶檔與任何憑證。</p>
-      <p class="site-footer__meta mono-num">
-        <span translate="no">Schema</span>
-        <span id="schema-version">—</span>
-      </p>
-    </div>
-  </footer>
-
-  <script type="module" src="./js/app.js"></script>
 </body>
 </html>

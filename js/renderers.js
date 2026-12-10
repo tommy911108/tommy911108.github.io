@@ -21,6 +21,7 @@ const ROLE_STATUS_MAP = Object.assign(Object.create(null), {
 const ENV_TIER_MAP = Object.assign(Object.create(null), {
   "tier-1-static": "Tier 1 靜態網站",
   "tier-2-python": "Tier 2 Python 隔離",
+  "tier-2-conda": "Tier 2 Conda 隔離",
   "tier-3-docker": "Tier 3 容器隔離",
 });
 
@@ -29,6 +30,7 @@ const ACTOR_LABEL_MAP = Object.assign(Object.create(null), {
   builder: "Builder",
   qa: "QA",
   designer: "Designer",
+  "product-scout": "Product Scout",
 });
 
 /**
@@ -43,7 +45,7 @@ function lookupMap(map, key, fallback) {
   return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : fallback;
 }
 
-const ROLE_ORDER = ["tech-lead", "builder", "qa", "designer"];
+const ROLE_ORDER = ["tech-lead", "builder", "qa", "designer", "product-scout"];
 
 /**
  * 將 ISO 時間字串格式化為固定寬度的 YYYY-MM-DD HH:mm（本地時區）。
@@ -91,7 +93,7 @@ export function sanitizeHttpUrl(rawUrl) {
 
 /**
  * 採 createElementNS 安全建立 16px 單線 SVG 圖示。
- * @param {"external-link"} name
+ * @param {"external-link" | "chevron-right" | "chevron-down"} name
  * @returns {SVGSVGElement}
  */
 export function createSvgIcon(name) {
@@ -118,6 +120,14 @@ export function createSvgIcon(name) {
     const diag = document.createElementNS(SVG_NS, "path");
     diag.setAttribute("d", "M13 3L7.5 8.5");
     svg.appendChild(diag);
+  } else if (name === "chevron-right") {
+    const path = document.createElementNS(SVG_NS, "path");
+    path.setAttribute("d", "M6 3.75L10.25 8L6 12.25");
+    svg.appendChild(path);
+  } else if (name === "chevron-down") {
+    const path = document.createElementNS(SVG_NS, "path");
+    path.setAttribute("d", "M3.75 6L8 10.25L12.25 6");
+    svg.appendChild(path);
   }
 
   return svg;
@@ -187,12 +197,35 @@ function asText(value, fallback = "") {
 }
 
 /**
+ * 查詢專案狀態顯示標籤與語意色調。
+ * @param {unknown} rawStatus
+ * @returns {{ label: string, tone: "ok" | "ready" | "warn" | "danger" | "neutral" }}
+ */
+export function resolveProjectStatus(rawStatus) {
+  const statusKey = asText(rawStatus).toLowerCase();
+  return lookupMap(PROJECT_STATUS_MAP, statusKey, { label: "狀態待確認", tone: "neutral" });
+}
+
+/**
+ * 查詢環境隔離等級顯示文字。
+ * @param {unknown} rawEnvTier
+ * @returns {string}
+ */
+export function resolveEnvTierLabel(rawEnvTier) {
+  const envTierKey = asText(rawEnvTier);
+  if (!envTierKey) {
+    return "";
+  }
+  return lookupMap(ENV_TIER_MAP, envTierKey, envTierKey);
+}
+
+/**
  * 夾限進度百分比至 0–100 整數。
  * @param {unknown} progress
  * @param {Array<{done?: boolean}>} milestones
  * @returns {number}
  */
-function resolveProgress(progress, milestones) {
+export function resolveProjectProgress(progress, milestones) {
   if (typeof progress === "number" && Number.isFinite(progress)) {
     return Math.min(100, Math.max(0, Math.round(progress)));
   }
@@ -230,16 +263,18 @@ export function renderHeader(data, elements) {
 }
 
 /**
- * 渲染專案與分段里程碑進度軌。
+ * 渲染專案與分段里程碑進度軌，支援點擊開啟專案詳情彈窗。
  * @param {HTMLElement | null} container
  * @param {unknown} projects
  * @param {HTMLElement | null} countEl
+ * @param {{ onSelectProject?: (project: Record<string, unknown>, triggerEl: HTMLElement | null) => void }} [options]
  */
-export function renderProjects(container, projects, countEl) {
+export function renderProjects(container, projects, countEl, options = {}) {
   if (!container) {
     return;
   }
 
+  const onSelectProject = typeof options.onSelectProject === "function" ? options.onSelectProject : null;
   const list = Array.isArray(projects) ? projects : [];
   if (countEl) {
     countEl.textContent = `${list.length} 項專案`;
@@ -269,13 +304,15 @@ export function renderProjects(container, projects, countEl) {
     }
 
     const milestones = Array.isArray(project.milestones) ? project.milestones : [];
-    const progress = resolveProgress(project.progress, milestones);
+    const progress = resolveProjectProgress(project.progress, milestones);
     const doneCount = milestones.filter((item) => Boolean(item) && item.done === true).length;
-    const statusKey = asText(project.status).toLowerCase();
-    const statusInfo = lookupMap(PROJECT_STATUS_MAP, statusKey, { label: "狀態待確認", tone: "neutral" });
+    const statusInfo = resolveProjectStatus(project.status);
 
     const article = document.createElement("article");
-    article.className = "panel project-card";
+    article.className = onSelectProject ? "panel project-card project-card--interactive" : "panel project-card";
+    if (asText(project.id)) {
+      article.dataset.projectId = asText(project.id);
+    }
 
     // 頂部列
     const top = document.createElement("div");
@@ -290,8 +327,18 @@ export function renderProjects(container, projects, countEl) {
     const nameEl = document.createElement("h3");
     nameEl.className = "project-card__name";
     nameEl.textContent = asText(project.name, "未命名專案");
+    headingRow.appendChild(nameEl);
 
-    headingRow.append(nameEl, createStatusPill(statusInfo.label, statusInfo.tone));
+    const versionText = asText(project.version);
+    if (versionText) {
+      const versionTag = document.createElement("span");
+      versionTag.className = "meta-tag mono-num";
+      versionTag.setAttribute("translate", "no");
+      versionTag.textContent = versionText;
+      headingRow.appendChild(versionTag);
+    }
+
+    headingRow.appendChild(createStatusPill(statusInfo.label, statusInfo.tone));
     info.appendChild(headingRow);
 
     const summaryText = asText(project.summary);
@@ -319,11 +366,11 @@ export function renderProjects(container, projects, countEl) {
       linksRow.appendChild(anchor);
     }
 
-    const envTierKey = asText(project.envTier);
-    if (envTierKey) {
+    const envTierLabel = resolveEnvTierLabel(project.envTier);
+    if (envTierLabel) {
       const tierTag = document.createElement("span");
       tierTag.className = "meta-tag";
-      tierTag.textContent = lookupMap(ENV_TIER_MAP, envTierKey, envTierKey);
+      tierTag.textContent = envTierLabel;
       linksRow.appendChild(tierTag);
     }
 
@@ -360,7 +407,9 @@ export function renderProjects(container, projects, countEl) {
       railWrap.appendChild(emptyNote);
     } else {
       const rail = document.createElement("ol");
-      rail.className = "milestone-rail";
+      rail.className = milestones.length > 5
+        ? "milestone-rail milestone-rail--wrapped"
+        : "milestone-rail";
       rail.style.setProperty("--milestone-count", String(milestones.length));
       rail.setAttribute("aria-label", "專案里程碑進度軌");
 
@@ -413,6 +462,53 @@ export function renderProjects(container, projects, countEl) {
     }
 
     article.appendChild(railWrap);
+
+    // 底部互動提示與詳情觸發鈕
+    if (onSelectProject) {
+      const footer = document.createElement("div");
+      footer.className = "project-card__footer";
+
+      const changelogCount = Array.isArray(project.changelog) ? project.changelog.length : 0;
+      const hintEl = document.createElement("span");
+      hintEl.className = "project-card__hint";
+      const nextUpText = asText(project.nextUp);
+      if (nextUpText) {
+        hintEl.textContent = `焦點：${nextUpText}`;
+      } else if (changelogCount > 0) {
+        hintEl.textContent = `收錄 ${changelogCount} 筆版本更新紀錄`;
+      } else {
+        hintEl.textContent = "點擊查看完整技術棧與專案履歷";
+      }
+
+      const detailBtn = document.createElement("button");
+      detailBtn.type = "button";
+      detailBtn.className = "project-detail-btn";
+      detailBtn.setAttribute("aria-haspopup", "dialog");
+      const btnText = document.createElement("span");
+      btnText.textContent = "檢視詳情與更新紀錄";
+      detailBtn.append(btnText, createSvgIcon("chevron-right"));
+
+      detailBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        onSelectProject(project, detailBtn);
+      });
+
+      article.addEventListener("click", (event) => {
+        const target = event.target instanceof Element ? event.target : null;
+        if (target && target.closest("a, button")) {
+          return;
+        }
+        const selected = window.getSelection ? window.getSelection().toString() : "";
+        if (selected) {
+          return;
+        }
+        onSelectProject(project, detailBtn);
+      });
+
+      footer.append(hintEl, detailBtn);
+      article.appendChild(footer);
+    }
+
     fragment.appendChild(article);
   }
 
@@ -443,6 +539,7 @@ export function renderRoles(container, roles, countEl) {
     countEl.textContent = `${sortedList.length} 位成員`;
   }
 
+  container.classList.toggle("roles-grid--five", sortedList.length === 5);
   container.replaceChildren();
 
   if (sortedList.length === 0) {
