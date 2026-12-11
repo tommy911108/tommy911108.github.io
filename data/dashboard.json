@@ -1,20 +1,20 @@
 {
   "schemaVersion": "1.0",
-  "syncedAt": "2026-12-11T06:16:40Z",
-  "updatedAt": "2026-12-11T14:16:00+08:00",
+  "syncedAt": "2026-12-11T07:31:42Z",
+  "updatedAt": "2026-12-11T15:32:00+08:00",
   "teamName": "Antigravity AI 開發團隊",
   "quota": {
     "source": "agy usage --json",
     "status": "ok",
     "configured": true,
-    "lastSyncedAt": "2026-12-11T06:16:40Z",
+    "lastSyncedAt": "2026-12-11T07:31:42Z",
     "models": [
       {
         "id": "gemini-weekly",
         "group": "Gemini Models",
         "name": "Weekly Limit Remaining",
         "window": "weekly",
-        "remainingPct": 68.7,
+        "remainingPct": 64.5,
         "resetAt": "2026-12-17T14:25:33Z"
       },
       {
@@ -22,7 +22,7 @@
         "group": "Gemini Models",
         "name": "Five Hour Limit Remaining",
         "window": "5h",
-        "remainingPct": 65.7,
+        "remainingPct": 43,
         "resetAt": "2026-12-11T10:19:19Z"
       },
       {
@@ -49,9 +49,9 @@
       "id": "tech-lead",
       "name": "Tech Lead / AI 開發顧問",
       "status": "ready",
-      "currentFocus": "儀表板 v2.1（配額歸零自動補滿與提案庫更新）已交付審核，待使用者拍板新提案",
+      "currentFocus": "儀表板 v2.2 與 2 筆跨領域正式提案已同步就緒，待使用者拍板下一個專案",
       "upcomingTasks": [
-        "向使用者彙報 v2.1 上線成果與新提案「續約雷達」",
+        "向使用者彙報 2 筆正式提案（「續約雷達」與「約時無擾」）並確認拍板結果",
         "依使用者拍板結果立案下一個專案並拆解開發切片"
       ],
       "skills": []
@@ -105,10 +105,10 @@
       "id": "product-scout",
       "name": "提案策劃 / Product Scout",
       "status": "ready",
-      "currentFocus": "已完成首輪提案決策歸檔（1 備案、1 否決）並發表 0 AI Token 新正式提案「續約雷達」",
+      "currentFocus": "已更新平台與零帳密偏好並發表第 2 筆跨領域正式提案「約時無擾」（現有正式提案 2 / 3）",
       "upcomingTasks": [
-        "蒐集使用者對新提案「續約雷達」之審核意見",
-        "依已沉澱之選題品味原則探索下一輪實用低耗能構想"
+        "蒐集使用者對「續約雷達」與「約時無擾」兩筆正式提案之審核意見",
+        "依平台策略與零 AI Token 原則持續篩選高潛力 Web 與本機輕量題目"
       ],
       "skills": [
         "competitor-analysis",
@@ -134,7 +134,7 @@
         "Python 標準庫公開安全同步器",
         "agy CLI (agy usage --json)"
       ],
-      "nextUp": "v2.2 提案庫「備案／否決」雙按鈕原地切換就緒，待使用者審核新提案「續約雷達」",
+      "nextUp": "v2.2 穩定運行中，提案庫已同步 2 筆跨領域 0 AI Token 正式提案（「續約雷達」與「約時無擾」）待使用者審核",
       "milestones": [
         {
           "title": "團隊結構化狀態源建立（status.json）",
@@ -220,6 +220,11 @@
     }
   ],
   "recentActivity": [
+    {
+      "timestamp": "2026-12-11T15:31:00+08:00",
+      "actor": "product-scout",
+      "summary": "更新平台策略與零帳密原則，並新增第 2 筆跨領域 0 AI Token 正式提案「約時無擾：免登入聚會時間投票工具」（正式提案 2 / 3）"
+    },
     {
       "timestamp": "2026-12-11T14:16:00+08:00",
       "actor": "builder",
