@@ -1088,7 +1088,7 @@ summary:focus-visible {
 }
 
 .quota-bucket__reset--expired {
-  color: var(--status-warn-text);
+  color: var(--status-ok-text);
 }
 
 .quota-footnote {

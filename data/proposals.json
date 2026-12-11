@@ -1,13 +1,53 @@
 {
   "schemaVersion": "1.0",
-  "syncedAt": "2026-12-10T18:33:18Z",
-  "updatedAt": "2026-12-11T02:12:00+08:00",
+  "syncedAt": "2026-12-11T05:25:36Z",
+  "updatedAt": "2026-12-11T13:24:00+08:00",
   "maxActiveProposals": 3,
   "proposals": [
     {
+      "id": "renew-radar-local-tracker",
+      "title": "續約雷達：零架站、零綁卡的個人訂閱與試用防扣款工作台",
+      "stage": "proposed",
+      "category": "個人理財與日常實用工具",
+      "scale": "小型（1–2週）",
+      "envTier": "tier-1-static",
+      "createdAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "oneLiner": "免架設伺服器、免綁定銀行帳號、日常運作 0 AI Token 消耗的純靜態訂閱與試用期管理工作台，支援多幣別攤提、退訂省錢模擬與一鍵匯出 .ics 行事曆扣款提醒。",
+      "problem": "現代使用者常同時持有約 10 至 12 項以上定期扣款服務（影音串流、AI 工具、雲端硬碟、網域與保險），C+R Research 調查顯示實際月均訂閱花費常達主觀預估的 2.5 倍，Self Financial 報告亦指出近三分之二消費者曾因忘記取消免費試用而被自動扣款。然而現有替代方案存在三難：雲端追蹤服務多要求綁定銀行帳密（隱私風險高且對台灣信用卡與多幣別支援不佳），還常另收月費；人氣開源專案 Wallos（逾 8,700 顆星）雖免費開源，卻需自架 PHP 與 Docker 伺服器並維護反向代理與備份；Bobby 與 Orbit 等工具則局限於手機 App 生態。使用者缺少一款零伺服器、零綁卡、跨桌機與手機即開即用的輕量防扣款工具。",
+      "teamFit": "本案日常運作完全 0 AI Token 消耗（100% 確定性前端計算與本機儲存，不呼叫任何外部 LLM 或付費 API），且與本團隊強項高度契合：一、採 Tier 1 純靜態架構（HTML5／CSS3／Vanilla ES Modules），免建置鏈即可開箱或靜態託管，1–2 週可自然切分為「多幣別週期與攤提引擎 → Apple × MUJI 低眩光看板與退訂模擬 → RFC 5545 .ics 提醒匯出與備份」三個小步切片；二、收支彙總、倒數時間軸與等寬數字排版本就是本團隊設計系統的拿手領域；三、月底續約日推算、匯率換算與 .ics 產出皆可透過單元測試與無頭瀏覽器嚴格驗證。",
+      "mvpScope": [
+        "多幣別定期支出與年繳攤提引擎（日常 0 AI Token）：支援 TWD／USD／JPY／EUR 自訂匯率，以及月繳、季繳、年繳與免費試用週期，即時換算「每月實質固定支出」與年度總額。",
+        "扣款時間軸與免費試用倒數看板：以 Apple × MUJI 低眩光介面呈現未來 30／90 天續約與試用截止排程、分類支出佔比，並內建「模擬退訂」開關即時試算一年可省金額。",
+        "免常駐伺服器防忘提醒（一鍵匯出標準 .ics）：依 RFC 5545 格式於瀏覽器本機產出含事前通知（到期前 3 天與 1 天）的行事曆事件，直接匯入 Apple Calendar、Google Calendar 或 Outlook。",
+        "完整資料主權與防呆備份：資料僅存於裝置本機，提供單鍵 JSON 備份／還原、CSV 清單匯出與常見台灣／跨國服務快速範本，搭配週期計算測試與無頭瀏覽器跨視窗驗收。"
+      ],
+      "risks": [
+        "清除瀏覽器快取可能造成本機清單遺失：介面提供清晰的一鍵 JSON 備份下載，並於新增多筆或久未備份時以低干擾狀態列提醒匯出備份。",
+        "無自動銀行入帳同步與即時匯率 API：刻意不連銀行帳密與外部金鑰以守住隱私、免維運與 0 Token 原則；緩解做法為內建常用服務快速範本並支援一鍵微調參考匯率。",
+        "無雲端帳號帶來的跨裝置同步落差：支援純 JSON 匯入合併去重，讓使用者偶爾可在桌機與手機間安全移轉，同時維持零帳號與零月費體驗。"
+      ],
+      "openQuestions": [],
+      "decisionNote": "",
+      "sources": [
+        {
+          "title": "GitHub：ellite/Wallos（開源個人訂閱追蹤競品基準）",
+          "url": "https://github.com/ellite/Wallos"
+        },
+        {
+          "title": "C+R Research：訂閱服務支出認知落差與遺忘扣款調查",
+          "url": "https://www.crresearch.com/blog/subscription-service-statistics-and-costs/"
+        },
+        {
+          "title": "Self Financial：2026 未使用付費訂閱與免費試用成本報告",
+          "url": "https://www.self.inc/info/cost-of-unused-paid-subscriptions/"
+        }
+      ]
+    },
+    {
       "id": "quiet-shelf-local-reader",
       "title": "靜閱手帖：本機優先離線閱讀器與每日靜心晨報",
-      "stage": "proposed",
+      "stage": "parked",
       "category": "知識管理與個人閱讀工具",
       "scale": "中型（2–4週）",
       "envTier": "tier-2-conda",
@@ -28,7 +68,7 @@
         "與 Readeck、Obsidian Web Clipper 定位混淆：清楚聚焦「零架站靜態編譯＋有限量每日晨報＋護眼繁中閱讀體驗」差異化組合，克制功能膨脹，不做通用書籤庫或重型筆記軟體。"
       ],
       "openQuestions": [],
-      "decisionNote": "",
+      "decisionNote": "先移入備案：整體想法獲肯定，使用者原顧慮『每日晨報』會每天分出 AI Token（已釐清本案採純本地 Python 編譯、日常運作 0 AI Token 消耗，保留於備案隨時可啟用）。",
       "sources": [
         {
           "title": "Mozilla Support：Pocket is saying goodbye（官方停服與匯出說明）",
@@ -47,7 +87,7 @@
     {
       "id": "agent-rules-budget-auditor",
       "title": "AI 開發規則稽核與 Context 預算檢測器",
-      "stage": "incubating",
+      "stage": "rejected",
       "category": "開發者工具與 AI 工程治理",
       "scale": "小型（1–2週）",
       "envTier": "tier-2-conda",
@@ -62,7 +102,7 @@
         "隱私防線掃描與靜態健檢報告：檢測規則檔內誤植的憑證、Email 或絕對路徑，輸出終端摘要與離線單檔 HTML 報表。"
       ],
       "risks": [
-        "AI 代理設定規格演進快速：各家工具檔案路徑與語法仍在變動，需採可插拔解析器設計避免硬編碼過快過時。",
+        "AI 代理設定格式演進快速：各家工具檔案路徑與語法仍在變動，需採可插拔解析器設計避免硬編碼過快過時。",
         "與既有同步／檢查工具功能重疊：若 rulesync 或官方內建檢查指令短期內補齊預算與衝突稽核，需重新校準差異化切入點。"
       ],
       "openQuestions": [
@@ -70,7 +110,7 @@
         "核心場景排序：MVP 應優先服務「個人多工具切換開發者的本機瘦身報表」，還是「團隊 CI／Pre-commit 自動門禁檢查」？",
         "Token 估算精度取捨：跨 Claude、Gemini、GPT 不同模型 Tokenizer 時，採輕量啟發式估算與自訂預算門檻是否已足夠實用，免去引入沉重模型相依套件？"
       ],
-      "decisionNote": "",
+      "decisionNote": "使用者否決：對此方向缺乏興趣，且各家 AI 工具規則與 Context 預算變數變動過快、實用程度偏低。",
       "sources": [
         {
           "title": "AGENTS.md 官方開放規格（AI 程式代理統一指引）",

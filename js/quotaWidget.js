@@ -134,7 +134,7 @@ export function formatCountdown(resetAt, remainingPct, nowMs = Date.now()) {
 
   if (diffMs <= 0) {
     return {
-      text: "已達重置時間（待本機同步）",
+      text: "預估已補滿（待本機同步）",
       expired: true,
       activeCountdown: false,
       title,
@@ -290,13 +290,52 @@ function createQuotaNotice(text, tone) {
 export function createQuotaWidget(elements) {
   /** @type {number | null} */
   let intervalId = null;
-  /** @type {Array<{ el: HTMLElement, resetAt: unknown, remainingPct: number | null }>} */
+  /**
+   * @type {Array<{
+   *   el: HTMLElement,
+   *   rowEl: HTMLElement,
+   *   trackEl: HTMLElement,
+   *   fillEl: HTMLElement,
+   *   pctEl: HTMLElement,
+   *   resetAt: unknown,
+   *   remainingPct: number | null
+   * }>}
+   */
   let trackedCountdowns = [];
 
   function stopTimer() {
     if (intervalId !== null) {
       window.clearInterval(intervalId);
       intervalId = null;
+    }
+  }
+
+  /**
+   * 同步單一配額桶的百分比、進度條、語意色階與無障礙屬性；
+   * 當 resetAt 已過期（expired === true）時自動補滿至 100% 並轉為 ok 苔松綠。
+   * @param {typeof trackedCountdowns[number]} entry
+   * @param {boolean} expired
+   */
+  function applyBucketVisualState(entry, expired) {
+    const effectivePct = expired ? 100 : entry.remainingPct;
+    const effectiveTone = expired ? "ok" : getQuotaTone(effectivePct);
+    const ratio = effectivePct === null ? 0 : effectivePct / 100;
+
+    entry.rowEl.className = `quota-bucket quota-bucket--${effectiveTone}`;
+    entry.fillEl.className = `quota-fill quota-fill--${effectiveTone}`;
+    entry.fillEl.style.transform = `scaleX(${ratio})`;
+    entry.pctEl.className = `quota-bucket__pct quota-bucket__pct--${effectiveTone} mono-num`;
+    entry.pctEl.textContent = effectivePct === null ? "—" : `剩餘 ${formatPctLabel(effectivePct)}`;
+
+    if (expired) {
+      entry.trackEl.setAttribute("aria-valuenow", "100");
+      entry.trackEl.setAttribute("aria-valuetext", "預估已補滿至 100%（待本機同步）");
+    } else if (effectivePct !== null) {
+      entry.trackEl.setAttribute("aria-valuenow", String(effectivePct));
+      entry.trackEl.setAttribute("aria-valuetext", `剩餘 ${effectivePct}%`);
+    } else {
+      entry.trackEl.removeAttribute("aria-valuenow");
+      entry.trackEl.setAttribute("aria-valuetext", "無效數值");
     }
   }
 
@@ -311,6 +350,7 @@ export function createQuotaWidget(elements) {
 
     for (const entry of trackedCountdowns) {
       const result = formatCountdown(entry.resetAt, entry.remainingPct, nowMs);
+      applyBucketVisualState(entry, result.expired);
       entry.el.textContent = result.text;
       entry.el.classList.toggle("quota-bucket__reset--expired", result.expired);
       if (result.title) {
@@ -332,11 +372,8 @@ export function createQuotaWidget(elements) {
 
   function startTimerIfNeeded() {
     stopTimer();
-    if (document.hidden) {
-      return;
-    }
     const hasActive = refreshCountdowns();
-    if (hasActive) {
+    if (!document.hidden && hasActive) {
       intervalId = window.setInterval(() => {
         refreshCountdowns();
       }, 1000);
@@ -525,6 +562,10 @@ export function createQuotaWidget(elements) {
 
         trackedCountdowns.push({
           el: resetEl,
+          rowEl: row,
+          trackEl: track,
+          fillEl: fill,
+          pctEl,
           resetAt: bucket.resetAt,
           remainingPct: pct,
         });

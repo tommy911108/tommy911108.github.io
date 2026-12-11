@@ -1,20 +1,20 @@
 {
   "schemaVersion": "1.0",
-  "syncedAt": "2026-12-10T18:33:18Z",
-  "updatedAt": "2026-12-11T02:33:00+08:00",
+  "syncedAt": "2026-12-11T05:25:36Z",
+  "updatedAt": "2026-12-11T13:25:00+08:00",
   "teamName": "Antigravity AI 開發團隊",
   "quota": {
     "source": "agy usage --json",
     "status": "ok",
     "configured": true,
-    "lastSyncedAt": "2026-12-10T18:33:18Z",
+    "lastSyncedAt": "2026-12-11T05:25:36Z",
     "models": [
       {
         "id": "gemini-weekly",
         "group": "Gemini Models",
         "name": "Weekly Limit Remaining",
         "window": "weekly",
-        "remainingPct": 79.6,
+        "remainingPct": 72.7,
         "resetAt": "2026-12-17T14:25:33Z"
       },
       {
@@ -22,8 +22,8 @@
         "group": "Gemini Models",
         "name": "Five Hour Limit Remaining",
         "window": "5h",
-        "remainingPct": 20.5,
-        "resetAt": "2026-12-10T19:25:33Z"
+        "remainingPct": 81.2,
+        "resetAt": "2026-12-11T10:19:19Z"
       },
       {
         "id": "3p-weekly",
@@ -38,8 +38,8 @@
         "group": "Claude and GPT models",
         "name": "Five Hour Limit Remaining",
         "window": "5h",
-        "remainingPct": 0,
-        "resetAt": "2026-12-10T21:58:25Z"
+        "remainingPct": 100,
+        "resetAt": null
       }
     ],
     "note": "已透過本機 agy CLI 更新配額快照"
@@ -49,9 +49,9 @@
       "id": "tech-lead",
       "name": "Tech Lead / AI 開發顧問",
       "status": "ready",
-      "currentFocus": "儀表板 v2（多頁總覽與提案庫）已正式部署上線，待使用者審核首輪提案",
+      "currentFocus": "儀表板 v2.1（配額歸零自動補滿與提案庫更新）已交付審核，待使用者拍板新提案",
       "upcomingTasks": [
-        "向使用者彙報 v2 雙頁上線成果與首輪 2 筆市場調研提案",
+        "向使用者彙報 v2.1 上線成果與新提案「續約雷達」",
         "依使用者拍板結果立案下一個專案並拆解開發切片"
       ],
       "skills": []
@@ -60,7 +60,7 @@
       "id": "builder",
       "name": "程式工程師 / Builder",
       "status": "ready",
-      "currentFocus": "已完成儀表板 v2 全四個切片（同步腳本 v2、多頁架構、詳情彈窗、提案庫與部署上線）",
+      "currentFocus": "已完成儀表板 v2.1 配額倒數歸零自動補滿 100% 升級與提案庫最新快照同步",
       "upcomingTasks": [
         "維護 sync_dashboard.py 20 項 TDD 測試與公開安全同步管線",
         "待命承接下一個經審核通過之新專案開發"
@@ -75,7 +75,7 @@
       "id": "qa",
       "name": "獨立檢查者 / QA",
       "status": "ready",
-      "currentFocus": "已完成 v2 切片 A–C 與上線前終審（PASS，20/20 測試全綠、三種視窗零錯誤）",
+      "currentFocus": "審查儀表板 v2.1 配額跨零自動補滿 100% 與提案庫三區真實資料渲染",
       "upcomingTasks": [
         "持續抽查雙頁公開快照與私密提案隔離防線",
         "待命獨立把關下一個專案之開發切片"
@@ -105,10 +105,10 @@
       "id": "product-scout",
       "name": "提案策劃 / Product Scout",
       "status": "ready",
-      "currentFocus": "已完成首輪市場調研並公開發表 1 筆正式提案（靜閱手帖）與 1 筆孵化種子，待使用者回饋",
+      "currentFocus": "已完成首輪提案決策歸檔（1 備案、1 否決）並發表 0 AI Token 新正式提案「續約雷達」",
       "upcomingTasks": [
-        "蒐集使用者對首輪提案之審核意見並沉澱選題品味",
-        "針對孵化種子「AI 開發規則稽核器」展開下半場競品深挖"
+        "蒐集使用者對新提案「續約雷達」之審核意見",
+        "依已沉澱之選題品味原則探索下一輪實用低耗能構想"
       ],
       "skills": [
         "competitor-analysis",
@@ -121,7 +121,7 @@
     {
       "id": "team-dashboard",
       "name": "AI 團隊進度儀表板",
-      "version": "v2.0",
+      "version": "v2.1",
       "repo": "tommy911108/tommy911108.github.io",
       "url": "https://tommy911108.github.io",
       "status": "completed",
@@ -134,7 +134,7 @@
         "Python 標準庫公開安全同步器",
         "agy CLI (agy usage --json)"
       ],
-      "nextUp": "v2.0 已部署上線，待使用者審核提案庫首輪調研結果以啟動下一個專案",
+      "nextUp": "v2.1 配額歸零自動補滿與提案庫刷新就緒，待使用者審核新提案「續約雷達」",
       "milestones": [
         {
           "title": "團隊結構化狀態源建立（status.json）",
@@ -197,11 +197,30 @@
             "推出 /dashboard/ 與 /proposals/ 獨立雙分頁、原生 <dialog> 專案歷史更新時間軸與 5 角色平衡網格",
             "完成首輪市場調研（靜閱手帖正式提案＋AI 規則稽核孵化種子）、雙頁 unslop 打磨與 QA 終審上線"
           ]
+        },
+        {
+          "date": "2026-12-11",
+          "version": "v2.1",
+          "title": "模型配額倒數歸零自動補滿 100% 與提案庫更新",
+          "items": [
+            "模型配額倒數歸零自動補滿 100% 進度條並轉為苔松綠 ok 狀態，顯示「預估已補滿（待本機同步）」且維持背景分頁即時初始化",
+            "首輪提案決策歸檔（1 備案「靜閱手帖」、1 否決「AI 開發規則稽核器」）並上架 0 AI Token 全新正式提案「續約雷達」"
+          ]
         }
       ]
     }
   ],
   "recentActivity": [
+    {
+      "timestamp": "2026-12-11T13:25:00+08:00",
+      "actor": "builder",
+      "summary": "完成儀表板 v2.1 升級：實作配額倒數歸零自動補滿 100% 並同步最新提案庫公開快照"
+    },
+    {
+      "timestamp": "2026-12-11T13:24:00+08:00",
+      "actor": "product-scout",
+      "summary": "完成首輪提案決策歸檔（1 備案、1 否決）並提出 0 AI Token 新正式提案「續約雷達：個人訂閱與試用防扣款工作台」"
+    },
     {
       "timestamp": "2026-12-11T02:33:00+08:00",
       "actor": "builder",
@@ -226,16 +245,6 @@
       "timestamp": "2026-12-11T02:12:00+08:00",
       "actor": "product-scout",
       "summary": "完成首輪市場調研：提出正式提案「靜閱手帖（本機優先離線閱讀器）」與孵化種子「AI 開發規則稽核器」"
-    },
-    {
-      "timestamp": "2026-12-11T02:06:00+08:00",
-      "actor": "tech-lead",
-      "summary": "新增第 5 位角色「提案策劃（Product Scout）」並啟動儀表板 v2 開發（多頁導覽、專案詳情履歷與提案庫）"
-    },
-    {
-      "timestamp": "2026-12-11T01:25:00+08:00",
-      "actor": "builder",
-      "summary": "完成 team-dashboard 切片 4 同步發佈：更新最新脫敏快照並推送 v1 至 tommy911108.github.io 上線"
     }
   ]
 }
