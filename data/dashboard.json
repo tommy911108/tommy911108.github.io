@@ -1,20 +1,20 @@
 {
   "schemaVersion": "1.0",
-  "syncedAt": "2026-12-11T05:25:36Z",
-  "updatedAt": "2026-12-11T13:25:00+08:00",
+  "syncedAt": "2026-12-11T06:16:40Z",
+  "updatedAt": "2026-12-11T14:16:00+08:00",
   "teamName": "Antigravity AI 開發團隊",
   "quota": {
     "source": "agy usage --json",
     "status": "ok",
     "configured": true,
-    "lastSyncedAt": "2026-12-11T05:25:36Z",
+    "lastSyncedAt": "2026-12-11T06:16:40Z",
     "models": [
       {
         "id": "gemini-weekly",
         "group": "Gemini Models",
         "name": "Weekly Limit Remaining",
         "window": "weekly",
-        "remainingPct": 72.7,
+        "remainingPct": 68.7,
         "resetAt": "2026-12-17T14:25:33Z"
       },
       {
@@ -22,7 +22,7 @@
         "group": "Gemini Models",
         "name": "Five Hour Limit Remaining",
         "window": "5h",
-        "remainingPct": 81.2,
+        "remainingPct": 65.7,
         "resetAt": "2026-12-11T10:19:19Z"
       },
       {
@@ -60,7 +60,7 @@
       "id": "builder",
       "name": "程式工程師 / Builder",
       "status": "ready",
-      "currentFocus": "已完成儀表板 v2.1 配額倒數歸零自動補滿 100% 升級與提案庫最新快照同步",
+      "currentFocus": "已完成儀表板 v2.2 提案庫「備案／否決」雙按鈕原地切換檢視與快照同步",
       "upcomingTasks": [
         "維護 sync_dashboard.py 20 項 TDD 測試與公開安全同步管線",
         "待命承接下一個經審核通過之新專案開發"
@@ -75,7 +75,7 @@
       "id": "qa",
       "name": "獨立檢查者 / QA",
       "status": "ready",
-      "currentFocus": "審查儀表板 v2.1 配額跨零自動補滿 100% 與提案庫三區真實資料渲染",
+      "currentFocus": "審查儀表板 v2.2 提案庫「備案／否決」雙按鈕原地切換與空態渲染",
       "upcomingTasks": [
         "持續抽查雙頁公開快照與私密提案隔離防線",
         "待命獨立把關下一個專案之開發切片"
@@ -121,7 +121,7 @@
     {
       "id": "team-dashboard",
       "name": "AI 團隊進度儀表板",
-      "version": "v2.1",
+      "version": "v2.2",
       "repo": "tommy911108/tommy911108.github.io",
       "url": "https://tommy911108.github.io",
       "status": "completed",
@@ -134,7 +134,7 @@
         "Python 標準庫公開安全同步器",
         "agy CLI (agy usage --json)"
       ],
-      "nextUp": "v2.1 配額歸零自動補滿與提案庫刷新就緒，待使用者審核新提案「續約雷達」",
+      "nextUp": "v2.2 提案庫「備案／否決」雙按鈕原地切換就緒，待使用者審核新提案「續約雷達」",
       "milestones": [
         {
           "title": "團隊結構化狀態源建立（status.json）",
@@ -206,11 +206,25 @@
             "模型配額倒數歸零自動補滿 100% 進度條並轉為苔松綠 ok 狀態，顯示「預估已補滿（待本機同步）」且維持背景分頁即時初始化",
             "首輪提案決策歸檔（1 備案「靜閱手帖」、1 否決「AI 開發規則稽核器」）並上架 0 AI Token 全新正式提案「續約雷達」"
           ]
+        },
+        {
+          "date": "2026-12-11",
+          "version": "v2.2",
+          "title": "提案庫備案與否決區改為雙按鈕原地切換檢視",
+          "items": [
+            "提案庫 /proposals/ 底部「備案與否決」區新增「備案／否決」分段按鈕與即時筆數徽章，預設顯示備案並可原地切換檢視（不開彈窗、不改網址、不跳頁）",
+            "備案與否決各自提供安靜空態提示，並於重新讀取後保留目前選中分頁"
+          ]
         }
       ]
     }
   ],
   "recentActivity": [
+    {
+      "timestamp": "2026-12-11T14:16:00+08:00",
+      "actor": "builder",
+      "summary": "完成儀表板 v2.2 升級：提案庫「備案與否決」區改為雙按鈕原地切換檢視（不開彈窗、不改網址）"
+    },
     {
       "timestamp": "2026-12-11T13:25:00+08:00",
       "actor": "builder",

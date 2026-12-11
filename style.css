@@ -1916,6 +1916,86 @@ summary:focus-visible {
   color: var(--text-muted);
 }
 
+/* === Archive In-Place Segmented Toggle (Parked / Rejected) === */
+.archive-section__header {
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: var(--space-2);
+}
+
+.archive-section__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.archive-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-control);
+  background-color: var(--bg-recessed);
+  border: 1px solid var(--border-subtle);
+}
+
+.archive-tabs__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px var(--space-3);
+  border: none;
+  border-radius: var(--radius-tag);
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: var(--leading-snug);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
+}
+
+.archive-tabs__btn:hover {
+  color: var(--text-primary);
+}
+
+.archive-tabs__btn:active {
+  transform: scale(0.98);
+}
+
+.archive-tabs__btn--active {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: var(--shadow-card);
+}
+
+.archive-tabs__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 5px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-recessed-hover);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.archive-tabs__btn--active .archive-tabs__count {
+  background-color: var(--bg-recessed);
+  color: var(--text-primary);
+}
+
 /* === Responsive Breakpoints === */
 @media (max-width: 1080px) {
   .roles-grid--five {
@@ -2099,6 +2179,25 @@ summary:focus-visible {
 
   .proposal-empty-quiet {
     padding: var(--space-4) var(--space-5);
+  }
+
+  .archive-section__header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .archive-section__controls {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+  }
+
+  .archive-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
   }
 
   .quota-card {

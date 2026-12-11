@@ -18,10 +18,9 @@ const STAGE_META_MAP = Object.assign(Object.create(null), {
   rejected: { label: "已否決", tone: "danger" },
 });
 
-const ARCHIVE_STAGES = Object.assign(Object.create(null), {
+const PARKED_STAGE_RANK = Object.assign(Object.create(null), {
   approved: 0,
   parked: 1,
-  rejected: 2,
 });
 
 const dom = {
@@ -38,10 +37,20 @@ const dom = {
   proposedList: document.getElementById("proposed-list"),
   incubatingCount: document.getElementById("incubating-count"),
   incubatingList: document.getElementById("incubating-list"),
+  archiveTabParked: document.getElementById("archive-tab-parked"),
+  archiveTabRejected: document.getElementById("archive-tab-rejected"),
+  archiveParkedCount: document.getElementById("archive-parked-count"),
+  archiveRejectedCount: document.getElementById("archive-rejected-count"),
   archiveCount: document.getElementById("archive-count"),
   archiveList: document.getElementById("archive-list"),
   schemaVersion: document.getElementById("schema-version"),
 };
+
+/** @type {"parked" | "rejected"} */
+let activeArchiveTab = "parked";
+/** @type {{ parked: Array<Record<string, unknown>>, rejected: Array<Record<string, unknown>> }} */
+let archiveBuckets = { parked: [], rejected: [] };
+let hasLoadedProposals = false;
 
 /**
  * 安全查表，避免原型鏈命中。
@@ -432,6 +441,86 @@ function createProposalCard(proposal, sectionType) {
 }
 
 /**
+ * 同步備案／否決雙按鈕的無障礙與視覺選中狀態。
+ */
+function syncArchiveTabButtons() {
+  const isParked = activeArchiveTab === "parked";
+  if (dom.archiveTabParked) {
+    dom.archiveTabParked.setAttribute("aria-pressed", isParked ? "true" : "false");
+    dom.archiveTabParked.classList.toggle("archive-tabs__btn--active", isParked);
+  }
+  if (dom.archiveTabRejected) {
+    dom.archiveTabRejected.setAttribute("aria-pressed", isParked ? "false" : "true");
+    dom.archiveTabRejected.classList.toggle("archive-tabs__btn--active", !isParked);
+  }
+}
+
+/**
+ * 依目前選中之備案／否決按鈕原地重繪歸檔列表（不開彈窗、不改網址）。
+ */
+function renderArchiveSection() {
+  syncArchiveTabButtons();
+
+  const currentItems = activeArchiveTab === "rejected"
+    ? archiveBuckets.rejected
+    : archiveBuckets.parked;
+
+  if (dom.archiveCount) {
+    dom.archiveCount.textContent = `目前顯示 ${currentItems.length} 筆`;
+  }
+
+  if (!dom.archiveList) {
+    return;
+  }
+
+  dom.archiveList.replaceChildren();
+
+  if (currentItems.length === 0) {
+    if (activeArchiveTab === "rejected") {
+      dom.archiveList.appendChild(
+        createEmptyPanel(
+          "目前尚無已否決提案",
+          "經評估不予推進的提案與否決原因將留存於此供後續選題參考。",
+          true,
+        ),
+      );
+    } else {
+      dom.archiveList.appendChild(
+        createEmptyPanel(
+          "目前尚無暫緩備案",
+          "先保留觀察、待合適時機啟動的備案提案與決策備註將收錄於此。",
+          true,
+        ),
+      );
+    }
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+  for (const item of currentItems) {
+    frag.appendChild(createProposalCard(item, "archive"));
+  }
+  dom.archiveList.appendChild(frag);
+}
+
+/**
+ * 原地切換歸檔檢視分頁。
+ * @param {"parked" | "rejected"} nextTab
+ */
+function setArchiveTab(nextTab) {
+  const normalized = nextTab === "rejected" ? "rejected" : "parked";
+  if (activeArchiveTab === normalized && hasLoadedProposals) {
+    syncArchiveTabButtons();
+    return;
+  }
+  activeArchiveTab = normalized;
+  syncArchiveTabButtons();
+  if (hasLoadedProposals) {
+    renderArchiveSection();
+  }
+}
+
+/**
  * 渲染三區提案內容。
  * @param {Record<string, unknown>} payload
  */
@@ -448,7 +537,8 @@ function renderProposalsView(payload) {
 
   const proposed = [];
   const incubating = [];
-  const archive = [];
+  const parked = [];
+  const rejected = [];
 
   for (const item of list) {
     const stage = asText(item.stage).toLowerCase();
@@ -456,16 +546,23 @@ function renderProposalsView(payload) {
       proposed.push(item);
     } else if (stage === "incubating") {
       incubating.push(item);
-    } else if (Object.prototype.hasOwnProperty.call(ARCHIVE_STAGES, stage)) {
-      archive.push(item);
+    } else if (Object.prototype.hasOwnProperty.call(PARKED_STAGE_RANK, stage)) {
+      parked.push(item);
+    } else if (stage === "rejected") {
+      rejected.push(item);
     }
   }
 
-  archive.sort((a, b) => {
-    const rankA = lookup(ARCHIVE_STAGES, asText(a.stage).toLowerCase(), 99);
-    const rankB = lookup(ARCHIVE_STAGES, asText(b.stage).toLowerCase(), 99);
+  parked.sort((a, b) => {
+    const rankA = lookup(PARKED_STAGE_RANK, asText(a.stage).toLowerCase(), 99);
+    const rankB = lookup(PARKED_STAGE_RANK, asText(b.stage).toLowerCase(), 99);
     return rankA - rankB;
   });
+
+  archiveBuckets = { parked, rejected };
+  hasLoadedProposals = true;
+
+  const archiveTotal = parked.length + rejected.length;
 
   if (dom.summaryProposed) {
     dom.summaryProposed.textContent = `${proposed.length} / ${maxActive}`;
@@ -474,7 +571,13 @@ function renderProposalsView(payload) {
     dom.summaryIncubating.textContent = String(incubating.length);
   }
   if (dom.summaryArchive) {
-    dom.summaryArchive.textContent = String(archive.length);
+    dom.summaryArchive.textContent = String(archiveTotal);
+  }
+  if (dom.archiveParkedCount) {
+    dom.archiveParkedCount.textContent = String(parked.length);
+  }
+  if (dom.archiveRejectedCount) {
+    dom.archiveRejectedCount.textContent = String(rejected.length);
   }
 
   // 1. 正式提案區
@@ -523,31 +626,14 @@ function renderProposalsView(payload) {
     }
   }
 
-  // 3. 備案與否決區
-  if (dom.archiveCount) {
-    dom.archiveCount.textContent = `${archive.length} 筆`;
-  }
-  if (dom.archiveList) {
-    dom.archiveList.replaceChildren();
-    if (archive.length === 0) {
-      dom.archiveList.appendChild(
-        createEmptyPanel(
-          "目前尚無已核准、暫緩備案或否決紀錄",
-          "已拍板或封存的提案與決策備註將於決策後歸檔於此。",
-          true,
-        ),
-      );
-    } else {
-      const frag = document.createDocumentFragment();
-      for (const item of archive) {
-        frag.appendChild(createProposalCard(item, "archive"));
-      }
-      dom.archiveList.appendChild(frag);
-    }
-  }
+  // 3. 備案與否決區（依 activeArchiveTab 原地呈現）
+  renderArchiveSection();
 }
 
 function renderLoadFailure(reason) {
+  hasLoadedProposals = false;
+  archiveBuckets = { parked: [], rejected: [] };
+  syncArchiveTabButtons();
   showBanner(`無法載入公開提案快照（${reason}），請稍後重試。`, "danger");
 
   if (dom.syncedAt) {
@@ -561,6 +647,12 @@ function renderLoadFailure(reason) {
   }
   if (dom.summaryArchive) {
     dom.summaryArchive.textContent = "—";
+  }
+  if (dom.archiveParkedCount) {
+    dom.archiveParkedCount.textContent = "—";
+  }
+  if (dom.archiveRejectedCount) {
+    dom.archiveRejectedCount.textContent = "—";
   }
 
   const sections = [
@@ -640,10 +732,23 @@ async function loadProposalsPage() {
   }
 }
 
+if (dom.archiveTabParked) {
+  dom.archiveTabParked.addEventListener("click", () => {
+    setArchiveTab("parked");
+  });
+}
+
+if (dom.archiveTabRejected) {
+  dom.archiveTabRejected.addEventListener("click", () => {
+    setArchiveTab("rejected");
+  });
+}
+
 if (dom.retryBtn) {
   dom.retryBtn.addEventListener("click", () => {
     void loadProposalsPage();
   });
 }
 
+syncArchiveTabButtons();
 void loadProposalsPage();

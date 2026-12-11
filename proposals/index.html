@@ -109,14 +109,38 @@
     </section>
 
     <section id="archive-section" class="dashboard-section" aria-labelledby="archive-heading">
-      <div class="section-header">
-        <h2 id="archive-heading" class="section-title">備案與否決</h2>
+      <div class="section-header archive-section__header">
+        <div class="archive-section__controls">
+          <h2 id="archive-heading" class="section-title">備案與否決</h2>
+          <div class="archive-tabs" role="group" aria-label="切換備案或否決檢視">
+            <button
+              id="archive-tab-parked"
+              class="archive-tabs__btn archive-tabs__btn--active"
+              type="button"
+              data-archive-filter="parked"
+              aria-pressed="true"
+            >
+              <span>備案</span>
+              <span id="archive-parked-count" class="archive-tabs__count mono-num">0</span>
+            </button>
+            <button
+              id="archive-tab-rejected"
+              class="archive-tabs__btn"
+              type="button"
+              data-archive-filter="rejected"
+              aria-pressed="false"
+            >
+              <span>否決</span>
+              <span id="archive-rejected-count" class="archive-tabs__count mono-num">0</span>
+            </button>
+          </div>
+        </div>
         <span id="archive-count" class="section-meta mono-num">載入中…</span>
       </div>
       <div id="archive-list" class="proposals-stack">
         <div class="panel state-box" role="status">
           <p class="state-box__title">正在讀取備案與決策紀錄</p>
-          <p class="state-box__desc">此區彙整已核准、暫緩備案與否決之歷史評估。</p>
+          <p class="state-box__desc">此區彙整暫緩備案與已否決之歷史評估。</p>
         </div>
       </div>
     </section>
