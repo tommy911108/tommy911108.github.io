@@ -1,20 +1,20 @@
 {
   "schemaVersion": "1.0",
-  "syncedAt": "2026-12-11T07:31:42Z",
-  "updatedAt": "2026-12-11T15:32:00+08:00",
+  "syncedAt": "2026-12-13T07:57:32Z",
+  "updatedAt": "2026-12-13T15:57:00+08:00",
   "teamName": "Antigravity AI 開發團隊",
   "quota": {
     "source": "agy usage --json",
     "status": "ok",
     "configured": true,
-    "lastSyncedAt": "2026-12-11T07:31:42Z",
+    "lastSyncedAt": "2026-12-13T07:57:32Z",
     "models": [
       {
         "id": "gemini-weekly",
         "group": "Gemini Models",
         "name": "Weekly Limit Remaining",
         "window": "weekly",
-        "remainingPct": 64.5,
+        "remainingPct": 44.3,
         "resetAt": "2026-12-17T14:25:33Z"
       },
       {
@@ -22,8 +22,8 @@
         "group": "Gemini Models",
         "name": "Five Hour Limit Remaining",
         "window": "5h",
-        "remainingPct": 43,
-        "resetAt": "2026-12-11T10:19:19Z"
+        "remainingPct": 20.4,
+        "resetAt": "2026-12-13T11:43:09Z"
       },
       {
         "id": "3p-weekly",
@@ -49,10 +49,10 @@
       "id": "tech-lead",
       "name": "Tech Lead / AI 開發顧問",
       "status": "ready",
-      "currentFocus": "儀表板 v2.2 與 2 筆跨領域正式提案已同步就緒，待使用者拍板下一個專案",
+      "currentFocus": "已完成《金穗群島》階段 1–2 跨角色交付驗收，準備交付本機試玩並規劃階段 3 遠端連線",
       "upcomingTasks": [
-        "向使用者彙報 2 筆正式提案（「續約雷達」與「約時無擾」）並確認拍板結果",
-        "依使用者拍板結果立案下一個專案並拆解開發切片"
+        "收集使用者《金穗群島》v0.2 試玩回饋並確認是否啟動階段 3 Cloudflare 遠端連線",
+        "統籌新提案審核與跨專案技術債檢視"
       ],
       "skills": []
     },
@@ -60,10 +60,10 @@
       "id": "builder",
       "name": "程式工程師 / Builder",
       "status": "ready",
-      "currentFocus": "已完成儀表板 v2.2 提案庫「備案／否決」雙按鈕原地切換檢視與快照同步",
+      "currentFocus": "完成《金穗群島》v0.2 規則引擎、AI 對手與中世紀 Q 版完整可玩網頁版（20/20 TDD 全綠）",
       "upcomingTasks": [
-        "維護 sync_dashboard.py 20 項 TDD 測試與公開安全同步管線",
-        "待命承接下一個經審核通過之新專案開發"
+        "階段 3：串接 Cloudflare Pages + Workers Durable Objects WebSocket 房間與斷線重連",
+        "依試玩回饋調整 AI 策略強度與操作手感"
       ],
       "skills": [
         "test-driven-development",
@@ -75,10 +75,10 @@
       "id": "qa",
       "name": "獨立檢查者 / QA",
       "status": "ready",
-      "currentFocus": "審查儀表板 v2.2 提案庫「備案／否決」雙按鈕原地切換與空態渲染",
+      "currentFocus": "完成《金穗群島》v0.2 五切片審查與上線前終審 PASS（20/20 測試＋雙解析度無頭 Chrome 實測）",
       "upcomingTasks": [
-        "持續抽查雙頁公開快照與私密提案隔離防線",
-        "待命獨立把關下一個專案之開發切片"
+        "於階段 3 遠端連線階段驗證防作弊視角隔離、併發操作與斷線重連復原",
+        "持續守護全專案安全脫敏與零 Console 錯誤紅線"
       ],
       "skills": [
         "verification-before-completion",
@@ -90,10 +90,10 @@
       "id": "designer",
       "name": "美術設計 / UI/UX",
       "status": "ready",
-      "currentFocus": "已完成 /dashboard/（含詳情彈窗與 5 角色網格）及 /proposals/ 雙頁 Apple × MUJI unslop 打磨",
+      "currentFocus": "完成《金穗群島》6 張 512×512 賽璐璐地形插畫、設計系統與實機 unslop 9-Pass 視覺打磨",
       "upcomingTasks": [
-        "守護跨頁低眩光暖霧紙灰設計系統與繁體中文編輯排版品質",
-        "待命為下一個立案專案訂定視覺方向與 Redline 規範"
+        "階段 3 線上大廳房間碼、等待席位與連線狀態視覺設計",
+        "依使用者試玩回饋精修桌遊動態與細節體驗"
       ],
       "skills": [
         "frontend-design",
@@ -105,10 +105,10 @@
       "id": "product-scout",
       "name": "提案策劃 / Product Scout",
       "status": "ready",
-      "currentFocus": "已更新平台與零帳密偏好並發表第 2 筆跨領域正式提案「約時無擾」（現有正式提案 2 / 3）",
+      "currentFocus": "已完成兩筆跨領域 0 AI Token 正式提案並待命觀察《金穗群島》後續延伸方向",
       "upcomingTasks": [
-        "蒐集使用者對「續約雷達」與「約時無擾」兩筆正式提案之審核意見",
-        "依平台策略與零 AI Token 原則持續篩選高潛力 Web 與本機輕量題目"
+        "視使用者對《金穗群島》體驗回饋收集趣味擴充家規或下一個專案備案",
+        "維護提案庫既有兩筆正式提案與品味避雷記憶"
       ],
       "skills": [
         "competitor-analysis",
@@ -118,6 +118,71 @@
     }
   ],
   "projects": [
+    {
+      "id": "golden-sheaf-isles",
+      "name": "金穗群島（網頁版卡坦島）",
+      "version": "v0.2",
+      "repo": "local/golden-sheaf-isles",
+      "url": "",
+      "status": "in_progress",
+      "progress": 65,
+      "envTier": "tier-1-static",
+      "summary": "中世紀 Q 版乾淨動漫風的 3–4 人網頁版卡坦島，採共享純 ESM 規則引擎，已完成單機 AI 與本機多人熱座可玩版，後續推進 Cloudflare 遠端即時連線。",
+      "techStack": [
+        "HTML5 / CSS3 / SVG（中世紀 Q 版動漫視覺＋6 張 512×512 地形插畫）",
+        "純原生 ES Modules 共享規則引擎（zero DOM）",
+        "Python + 無頭 Chrome CDP 自動化 TDD 測試（20/20 全綠）",
+        "Phase 3 預留：Cloudflare Pages + Durable Objects WebSocket"
+      ],
+      "nextUp": "階段 1–2 本機單人 AI／多人熱座可玩版已驗收交付，待使用者試玩回饋後推進階段 3 Cloudflare 3–4 人遠端即時連線開房",
+      "milestones": [
+        {
+          "title": "專案立項與中世紀 Q 版動漫美術規範",
+          "done": true
+        },
+        {
+          "title": "階段 1：六角地圖拓樸與完整卡坦島規則引擎（TDD）",
+          "done": true
+        },
+        {
+          "title": "階段 1：基礎 AI 對手與全自動對局模擬驗證",
+          "done": true
+        },
+        {
+          "title": "階段 2：中世紀 Q 版動漫棋盤、HUD 與交易強盜互動",
+          "done": true
+        },
+        {
+          "title": "階段 2：Designer 視覺打磨與 QA 實機遊玩驗收",
+          "done": true
+        },
+        {
+          "title": "階段 3：Cloudflare 3–4 人遠端即時連線開房",
+          "done": false
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-13",
+          "version": "v0.1",
+          "title": "《金穗群島》專案正式立項",
+          "items": [
+            "確立共享純 ESM 規則引擎架構（兼顧階段 2 本機試玩與階段 3 Cloudflare Durable Objects）",
+            "確立中世紀 Q 版乾淨動漫風美術方向，啟動階段 1–2 開發"
+          ]
+        },
+        {
+          "date": "2026-12-13",
+          "version": "v0.2",
+          "title": "階段 1–2 單機 AI／本機熱座完整可玩版驗收交付",
+          "items": [
+            "完成零 DOM 共享規則引擎（19 格六角拓樸、Seeded PRNG 6/8 防相鄰、完整 3–4 人卡坦島規則、DFS 最長道路與 getPlayerView 防作弊視角）與策略型 AI 對手，20 項無頭 Chrome CDP 自動化測試全綠（含 6 場全 AI 自動完局模擬）",
+            "完成中世紀 Q 版乾淨動漫風可玩網頁版：6 張客製 512×512 賽璐璐地形插畫、純向量村莊／雙塔城堡／強盜／9 座港口、銀行／港口／領主議價／擲 7 棄半／強盜偷牌／豐收之年／獨佔互動彈窗",
+            "完成 Designer 實機 unslop 9-Pass 視覺精修與 QA 雙解析度（1280×800 桌面單屏＋390×844 手機零溢位）終審 PASS"
+          ]
+        }
+      ]
+    },
     {
       "id": "team-dashboard",
       "name": "AI 團隊進度儀表板",
@@ -221,6 +286,26 @@
   ],
   "recentActivity": [
     {
+      "timestamp": "2026-12-13T15:57:00+08:00",
+      "actor": "builder",
+      "summary": "完成《金穗群島》v0.2（階段 1–2 可玩網頁版）收尾提交並同步最新進度至戰情儀表板"
+    },
+    {
+      "timestamp": "2026-12-13T15:55:00+08:00",
+      "actor": "qa",
+      "summary": "《金穗群島》v0.2 上線前終審 PASS：20/20 自動化測試全綠、27 檔靜態零違規、1280×800 與 390×844 實機互動與截圖驗收通過"
+    },
+    {
+      "timestamp": "2026-12-13T15:53:00+08:00",
+      "actor": "designer",
+      "summary": "完成《金穗群島》6 張 512×512 賽璐璐地形插畫與中世紀 Q 版介面 unslop 9-Pass 實機視覺精修"
+    },
+    {
+      "timestamp": "2026-12-13T15:05:00+08:00",
+      "actor": "tech-lead",
+      "summary": "正式立項新專案《金穗群島（Golden Sheaf Isles）》網頁版卡坦島，啟動階段 1 規則引擎與中世紀 Q 版美術雙軌開發"
+    },
+    {
       "timestamp": "2026-12-11T15:31:00+08:00",
       "actor": "product-scout",
       "summary": "更新平台策略與零帳密原則，並新增第 2 筆跨領域 0 AI Token 正式提案「約時無擾：免登入聚會時間投票工具」（正式提案 2 / 3）"
@@ -229,41 +314,6 @@
       "timestamp": "2026-12-11T14:16:00+08:00",
       "actor": "builder",
       "summary": "完成儀表板 v2.2 升級：提案庫「備案與否決」區改為雙按鈕原地切換檢視（不開彈窗、不改網址）"
-    },
-    {
-      "timestamp": "2026-12-11T13:25:00+08:00",
-      "actor": "builder",
-      "summary": "完成儀表板 v2.1 升級：實作配額倒數歸零自動補滿 100% 並同步最新提案庫公開快照"
-    },
-    {
-      "timestamp": "2026-12-11T13:24:00+08:00",
-      "actor": "product-scout",
-      "summary": "完成首輪提案決策歸檔（1 備案、1 否決）並提出 0 AI Token 新正式提案「續約雷達：個人訂閱與試用防扣款工作台」"
-    },
-    {
-      "timestamp": "2026-12-11T02:33:00+08:00",
-      "actor": "builder",
-      "summary": "完成儀表板 v2 切片 D 同步發佈：更新總部狀態與脫敏快照並推送至 tommy911108.github.io 上線"
-    },
-    {
-      "timestamp": "2026-12-11T02:32:00+08:00",
-      "actor": "qa",
-      "summary": "儀表板 v2 上線前終審通過（PASS）：20/20 單元測試全綠、雙頁與彈窗三視窗零 Console 錯誤與零溢位"
-    },
-    {
-      "timestamp": "2026-12-11T02:29:00+08:00",
-      "actor": "designer",
-      "summary": "完成 /dashboard/（含專案詳情彈窗）與 /proposals/ 雙頁 unslop 9-Pass 打磨與編輯雙欄排版精修"
-    },
-    {
-      "timestamp": "2026-12-11T02:19:00+08:00",
-      "actor": "builder",
-      "summary": "完成儀表板 v2 切片 A–C（提案隱私過濾、多頁總覽與詳情時間軸彈窗、/proposals/ 三區提案庫）並獲 QA 全過"
-    },
-    {
-      "timestamp": "2026-12-11T02:12:00+08:00",
-      "actor": "product-scout",
-      "summary": "完成首輪市場調研：提出正式提案「靜閱手帖（本機優先離線閱讀器）」與孵化種子「AI 開發規則稽核器」"
     }
   ]
 }
