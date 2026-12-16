@@ -25,12 +25,21 @@ const ENV_TIER_MAP = Object.assign(Object.create(null), {
   "tier-3-docker": "Tier 3 容器隔離",
 });
 
+const REPORT_STATUS_MAP = Object.assign(Object.create(null), {
+  completed: { label: "已完成", tone: "ok" },
+  in_progress: { label: "研究中", tone: "ready" },
+  active: { label: "研究中", tone: "ready" },
+  draft: { label: "草稿", tone: "warn" },
+  archived: { label: "已歸檔", tone: "neutral" },
+});
+
 const ACTOR_LABEL_MAP = Object.assign(Object.create(null), {
   "tech-lead": "Tech Lead",
   builder: "Builder",
   qa: "QA",
   designer: "Designer",
   "product-scout": "Product Scout",
+  "sound-designer": "Sound Designer",
 });
 
 /**
@@ -45,7 +54,14 @@ function lookupMap(map, key, fallback) {
   return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : fallback;
 }
 
-const ROLE_ORDER = ["tech-lead", "builder", "qa", "designer", "product-scout"];
+const ROLE_ORDER = [
+  "tech-lead",
+  "builder",
+  "qa",
+  "designer",
+  "product-scout",
+  "sound-designer",
+];
 
 /**
  * 將 ISO 時間字串格式化為固定寬度的 YYYY-MM-DD HH:mm（本地時區）。
@@ -204,6 +220,26 @@ function asText(value, fallback = "") {
 export function resolveProjectStatus(rawStatus) {
   const statusKey = asText(rawStatus).toLowerCase();
   return lookupMap(PROJECT_STATUS_MAP, statusKey, { label: "狀態待確認", tone: "neutral" });
+}
+
+/**
+ * 查詢研究報告狀態顯示標籤與語意色調。
+ * @param {unknown} rawStatus
+ * @returns {{ label: string, tone: "ok" | "ready" | "warn" | "danger" | "neutral" }}
+ */
+export function resolveReportStatus(rawStatus) {
+  const statusKey = asText(rawStatus).toLowerCase();
+  return lookupMap(REPORT_STATUS_MAP, statusKey, { label: "已收錄", tone: "neutral" });
+}
+
+/**
+ * 查詢團隊角色或動態發起者的公開顯示名稱。
+ * @param {unknown} rawActor
+ * @returns {string}
+ */
+export function resolveActorLabel(rawActor) {
+  const actorKey = asText(rawActor, "team");
+  return lookupMap(ACTOR_LABEL_MAP, actorKey, actorKey);
 }
 
 /**
@@ -540,6 +576,7 @@ export function renderRoles(container, roles, countEl) {
   }
 
   container.classList.toggle("roles-grid--five", sortedList.length === 5);
+  container.classList.toggle("roles-grid--six", sortedList.length === 6);
   container.replaceChildren();
 
   if (sortedList.length === 0) {
@@ -655,10 +692,9 @@ export function renderActivity(container, activities, countEl) {
       timeEl.setAttribute("title", rawTime);
     }
 
-    const actorKey = asText(entry.actor, "team");
     const actorEl = document.createElement("span");
     actorEl.className = "activity-item__actor";
-    actorEl.textContent = lookupMap(ACTOR_LABEL_MAP, actorKey, actorKey);
+    actorEl.textContent = resolveActorLabel(entry.actor);
 
     const summaryEl = document.createElement("p");
     summaryEl.className = "activity-item__summary";

@@ -1,20 +1,20 @@
 {
   "schemaVersion": "1.0",
-  "syncedAt": "2026-12-15T13:24:09Z",
-  "updatedAt": "2026-12-15T21:23:00+08:00",
+  "syncedAt": "2026-12-16T07:34:53Z",
+  "updatedAt": "2026-12-16T15:35:00+08:00",
   "teamName": "Antigravity AI 開發團隊",
   "quota": {
     "source": "agy usage --json",
     "status": "ok",
     "configured": true,
-    "lastSyncedAt": "2026-12-15T13:24:09Z",
+    "lastSyncedAt": "2026-12-16T07:34:53Z",
     "models": [
       {
         "id": "gemini-weekly",
         "group": "Gemini Models",
         "name": "Weekly Limit Remaining",
         "window": "weekly",
-        "remainingPct": 18.7,
+        "remainingPct": 12.5,
         "resetAt": "2026-12-17T14:25:33Z"
       },
       {
@@ -22,8 +22,8 @@
         "group": "Gemini Models",
         "name": "Five Hour Limit Remaining",
         "window": "5h",
-        "remainingPct": 3.3,
-        "resetAt": "2026-12-15T17:01:07Z"
+        "remainingPct": 76.4,
+        "resetAt": "2026-12-16T12:12:39Z"
       },
       {
         "id": "3p-weekly",
@@ -38,7 +38,7 @@
         "group": "Claude and GPT models",
         "name": "Five Hour Limit Remaining",
         "window": "5h",
-        "remainingPct": 0,
+        "remainingPct": 100,
         "resetAt": null
       }
     ],
@@ -223,20 +223,20 @@
     {
       "id": "team-dashboard",
       "name": "AI 團隊進度儀表板",
-      "version": "v2.2",
+      "version": "v2.3",
       "repo": "tommy911108/tommy911108.github.io",
       "url": "https://tommy911108.github.io",
       "status": "completed",
       "progress": 100,
       "envTier": "tier-1-static",
-      "summary": "架設於 GitHub Pages 的個人戰情儀表板，採 Apple × MUJI 柔和灰白風格，提供總覽（含專案詳情時間軸、5 角色矩陣與配額快照）與提案庫雙分頁。",
+      "summary": "架設於 GitHub Pages 的個人戰情儀表板，採 Apple × MUJI 柔和灰白風格，提供總覽（含 1080px 專案詳情彈窗、6 角色矩陣與配額快照）、提案庫與 1560px 雙欄式研究報告三頁導覽。",
       "techStack": [
         "HTML5 / 原生 CSS3 (Apple × MUJI Tokens)",
         "Vanilla JS (ES Modules)",
         "Python 標準庫公開安全同步器",
         "agy CLI (agy usage --json)"
       ],
-      "nextUp": "v2.2 穩定運行中，提案庫已同步 2 筆跨領域 0 AI Token 正式提案（「續約雷達」與「約時無擾」）待使用者審核",
+      "nextUp": "v2.3 已上線：新增 /reports/ 研究報告分頁（首波收錄 2 篇深度研究與結構化比較表）並全面加寬詳情彈窗，持續待命收錄後續研究主題",
       "milestones": [
         {
           "title": "團隊結構化狀態源建立（status.json）",
@@ -268,6 +268,10 @@
         },
         {
           "title": "首筆真實市場調研提案、unslop 打磨與 QA 終審上線（v2.0）",
+          "done": true
+        },
+        {
+          "title": "研究報告分頁（/reports/）、同步白名單與寬版雙欄閱讀彈窗上線（v2.3）",
           "done": true
         }
       ],
@@ -317,11 +321,36 @@
             "提案庫 /proposals/ 底部「備案與否決」區新增「備案／否決」分段按鈕與即時筆數徽章，預設顯示備案並可原地切換檢視（不開彈窗、不改網址、不跳頁）",
             "備案與否決各自提供安靜空態提示，並於重新讀取後保留目前選中分頁"
           ]
+        },
+        {
+          "date": "2026-12-16",
+          "version": "v2.3",
+          "title": "新增 /reports/ 研究報告分頁與全站詳情彈窗加寬",
+          "items": [
+            "擴充公開安全同步器（26/26 單元測試全綠），建立嚴格公開過濾之研究報告資料管線並首批收錄 2 篇平台分潤與 3D／原創音訊可行性研究報告",
+            "新增 /reports/ 獨立分頁與三頁導覽（總覽／提案庫／研究報告）、分類原地篩選及 6 角色 3×2 對稱網格",
+            "總覽「進行中專案」詳情彈窗加寬至 1080px；研究報告詳情彈窗大幅加寬至 1560px（原寬 2.05 倍）並採左欄 Sticky 目錄＋右欄 760px 正文與滿寬比較表格雙欄設計，通過 Designer unslop 打磨與 QA 三解析度終審"
+          ]
         }
       ]
     }
   ],
   "recentActivity": [
+    {
+      "timestamp": "2026-12-16T15:35:00+08:00",
+      "actor": "qa",
+      "summary": "團隊儀表板 v2.3（/reports/ 研究報告分頁、1560px 雙欄報告彈窗與 1080px 專案彈窗）通過 26/26 測試與三解析度終審 PASS"
+    },
+    {
+      "timestamp": "2026-12-16T15:30:00+08:00",
+      "actor": "designer",
+      "summary": "完成戰情儀表板 v2.3 三頁與超寬報告彈窗 unslop 9-Pass 實機打磨（補齊分隔線、防裁切間距與手機篩選藥丸排列）"
+    },
+    {
+      "timestamp": "2026-12-16T15:26:00+08:00",
+      "actor": "builder",
+      "summary": "完成戰情儀表板 v2.3：建立 /reports/ 研究報告分頁、同步管線擴充及 1080px／1560px 寬版詳情彈窗"
+    },
     {
       "timestamp": "2026-12-15T21:23:00+08:00",
       "actor": "builder",

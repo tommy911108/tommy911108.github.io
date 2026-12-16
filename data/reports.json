@@ -1,0 +1,247 @@
+{
+  "schemaVersion": "1.0",
+  "syncedAt": "2026-12-16T07:34:53Z",
+  "updatedAt": "2026-12-16T15:20:00+08:00",
+  "reports": [
+    {
+      "id": "platform-publishing-and-free-hosting-2026",
+      "title": "獨立遊戲與 App 上架平台費用、分潤與免費動態網站託管方案研究",
+      "category": "平台與商業模式",
+      "status": "completed",
+      "author": "tech-lead",
+      "createdAt": "2026-12-11",
+      "updatedAt": "2026-12-16",
+      "tags": [
+        "上架平台",
+        "分潤機制",
+        "免費託管",
+        "GitHub Pages",
+        "Cloudflare Workers"
+      ],
+      "summary": "系統比較 Steam Direct、Apple App Store 與 Google Play 的開發者門檻費用與抽成梯級，並評估為何團隊短期應採靜態 GitHub Pages 與 Cloudflare Pages／Workers（含 Durable Objects 連線能力）搭配純輸入、零帳密原則。",
+      "question": "獨立團隊在幾乎零固定營運預算的前提下，應如何評估主流遊戲與 App 商店上架成本，並為網頁工具與輕量連線應用選擇可長期免費託管的網站架構？",
+      "keyTakeaways": [
+        "Steam Direct 單款遊戲押金為 US$100，總調整後營收達 US$1,000 時可退還；標準抽成 30%，達 US$1,000 萬與 US$5,000 萬門檻後分別降至 25% 與 20%。",
+        "Apple App Store 年費 US$99，小型企業方案可降至 15% 抽成；Google Play 一次性註冊費 US$25，每年首 100 萬美元營收享 15% 抽成。",
+        "團隊短期純靜態網站優先採 GitHub Pages；若需無伺服器 API、資料庫或即時房間連線，則以 Cloudflare Pages 免費靜態託管搭配 Cloudflare Workers（免費方案每日 10 萬次請求）與 Durable Objects 為首選。",
+        "堅持「純輸入／零帳密原則」可免除電子郵件認證、資料庫個資保管與密碼外洩風險，同時壓低後端讀寫次數以穩定留在免費額度內。"
+      ],
+      "sections": [
+        {
+          "heading": "主流遊戲與行動平台費用及分潤機制",
+          "body": "針對 PC 獨立遊戲與雙平台行動 App，開發者應先釐清一次性或年度開發者帳戶費用、押金回收條件與中小型開發者減免門檻。",
+          "bullets": [
+            "Steam Direct：每款新上架應用程式需繳交 US$100 押金，當該產品累計調整後總營收達到 US$1,000 後會於後續結算退還；標準平台分潤為 30%（開發者實拿 70% 淨額），累計總營收超過 US$1,000 萬之部分調降至 25%，超過 US$5,000 萬之部分再降至 20%。",
+            "Apple App Store：須加入 Apple Developer Program（年費 US$99／年）；符合前一曆年總收益低於 US$100 萬之獨立或小型團隊可申請 App Store 小型企業方案（Small Business Program），抽成由 30% 調降為 15%。",
+            "Google Play：僅需一次性 US$25 開發者帳戶註冊費；註冊並加入 15% 服務費方案後，每個曆年首 US$100 萬美元營收僅抽成 15%，超過 US$100 萬美元之部分恢復 30%。"
+          ],
+          "table": null
+        },
+        {
+          "heading": "免費動態網站託管選型與純輸入／零帳密原則",
+          "body": "在團隊尚無商業營收前，避免承租固定月費 VPS 或自架傳統資料庫伺服器是維持長期開發節奏的關鍵。團隊將網站託管依需求明確分級為純靜態與輕量動態兩軌。",
+          "bullets": [
+            "短期純靜態託管（GitHub Pages）：展示頁、文件站、單機演算工具與靜態戰情儀表板直接託管於 GitHub Pages，零伺服器費用、零憑證維護且與版本控制天然整合。",
+            "輕量動態與即時連線（Cloudflare Pages + Workers + Durable Objects）：Cloudflare Pages 提供免費不限流量靜態託管；Cloudflare Workers 免費方案每日提供 10 萬次請求額度，搭配具備單一實例狀態協調與 WebSocket 連線能力的 Durable Objects（亦提供免費方案額度），足以支撐房間配對、輕量投票與即時同步桌遊。",
+            "純輸入／零帳密原則：所有輕量 Web 工具不綁定銀行帳號、不要求第三方 OAuth 授權信箱、不存儲個人隱私資料，僅以公開房間碼、本機狀態或選填短 PIN 運作，兼顧使用者隱私與免費額度抗濫用能力。"
+          ],
+          "table": null
+        },
+        {
+          "heading": "上架平台與免費託管方案結構化比較",
+          "body": "以下彙整各商業發行平台與免費網站託管服務的核心費用、門檻與適用定位：",
+          "bullets": [],
+          "table": {
+            "headers": [
+              "平台／服務",
+              "初始／固定費用",
+              "分潤／免費額度",
+              "團隊適用定位"
+            ],
+            "rows": [
+              [
+                "Steam Direct",
+                "US$100 押金（滿 US$1,000 退還）",
+                "標準 30%；滿 US$1,000 萬降至 25%、滿 US$5,000 萬降至 20%",
+                "PC 買斷制獨立遊戲主力發行通路"
+              ],
+              [
+                "Apple App Store",
+                "US$99／年（Developer Program）",
+                "標準 30%；小型企業方案（年收益百萬美元內）15%",
+                "iOS／macOS 正式 App 與訂閱制產品"
+              ],
+              [
+                "Google Play",
+                "US$25 一次性註冊費",
+                "每年首 US$100 萬營收 15%；超過部分 30%",
+                "Android App 首發與低門檻行動上架"
+              ],
+              [
+                "GitHub Pages",
+                "US$0／月",
+                "免費靜態託管（適用公開或特定方案靜態站）",
+                "零後端純靜態工具、作品集與戰情儀表板"
+              ],
+              [
+                "Cloudflare Pages / Workers",
+                "US$0／月（免費方案）",
+                "Pages 靜態資產不限流量；Workers 每日 10 萬次請求；支援 Durable Objects 連線",
+                "零常駐伺服器 API、D1 輕量資料與即時房間連線"
+              ]
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Steamworks Onboarding 官方文件",
+          "url": "https://partner.steamgames.com/doc/gettingstarted/onboarding"
+        },
+        {
+          "title": "Steamworks 財務與銷售分潤常見問答",
+          "url": "https://partner.steamgames.com/doc/finance/payments_salesreporting/faq"
+        },
+        {
+          "title": "Apple Developer Program 官方方案說明",
+          "url": "https://developer.apple.com/programs/"
+        },
+        {
+          "title": "Apple App Store 小型企業方案（15% 抽成）",
+          "url": "https://developer.apple.com/app-store/small-business-program/"
+        },
+        {
+          "title": "Google Play Console 開發者註冊與費用說明",
+          "url": "https://support.google.com/googleplay/android-developer/answer/6112435"
+        },
+        {
+          "title": "Google Play 服務費 15% 梯級說明",
+          "url": "https://support.google.com/googleplay/android-developer/answer/10632485"
+        },
+        {
+          "title": "Cloudflare Pages 官方文件",
+          "url": "https://developers.cloudflare.com/pages/"
+        },
+        {
+          "title": "Cloudflare Workers 與 Durable Objects 定價及免費額度",
+          "url": "https://developers.cloudflare.com/workers/platform/pricing/"
+        }
+      ]
+    },
+    {
+      "id": "web-3d-boardgame-and-original-audio-feasibility",
+      "title": "零 Node 網頁版 3D 桌遊與 100% 原創音訊架構可行性研究",
+      "category": "架構與技術選型",
+      "status": "completed",
+      "author": "tech-lead",
+      "createdAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
+      "tags": [
+        "Three.js",
+        "Import Map",
+        "賽璐璐著色",
+        "Karplus-Strong",
+        "Web Audio API",
+        "Agent Skills"
+      ],
+      "summary": "驗證在不依賴 Node／npm 建置鏈的前提下，以 Three.js r187 原生 Import Map 本地離線封裝搭配賽璐璐著色、受限第三人稱攝影機，以及 Python 物理建模合成 BGM 結合 Web Audio API 混音總線打造 100% 原創網頁 3D 桌遊之技術可行性。",
+      "question": "在無 Node 建置環境且要求 100% 離線可運行與零版權風險的條件下，網頁版 3D 桌遊能否兼具穩定的視覺表現、攝影機操控與原創音樂音效？",
+      "keyTakeaways": [
+        "Three.js r187 可透過瀏覽器原生 Import Map 映射本地 vendor ESM 模組，達成完全離線啟動與零 Node／Vite 建置鏈。",
+        "採用 MeshToonMaterial 賽璐璐著色搭配限制俯仰角、縮放距離與棋盤邊界的第三人稱軌道攝影機，能在不犧牲桌遊盤面清晰度的前提下降低寫實貼圖負擔。",
+        "Python（numpy／scipy Karplus-Strong 物理建模）離線生成原創 BGM，搭配 Web Audio API 分軌混音總線與程序化 SFX，可實現 100% 版權自持、零外部 API 依賴與低檔案體積。",
+        "對高星 GitHub 遊戲開發 Skill 倉庫進行安全審核後，確認核心規範為純 Markdown 知識架構，可安全萃取為團隊本地工程與 3D 場景開發準則。"
+      ],
+      "sections": [
+        {
+          "heading": "Three.js r187 原生 Import Map 與零 Node 離線封裝",
+          "body": "傳統 Web 3D 專案常仰賴 Node、npm 與打包工具鏈，在無 Node 環境或需快速部署至純靜態空間時容易增加維護成本。透過標準 ES Modules 搭配 HTML 原生 Import Map，可直接將 Three.js r187 核心與必要外掛（如 OrbitControls、Timer）封裝於專案本地 vendor 目錄。",
+          "bullets": [
+            "完全免除打包步驟：開發與部署共用同一份 ES Module 原始碼，由本地靜態伺服器直接供應正確 MIME 型別即可運行。",
+            "版本鎖定與離線安全：不依賴外部 CDN 即時連線，徹底避免線上 CDN 斷線、版本漂移或跨網域限制。",
+            "與邏輯層解耦：純規則引擎與 AI 狀態機可維持無 DOM 相依的 ESM 模組，方便於瀏覽器與單元測試環境獨立驗證。"
+          ],
+          "table": null
+        },
+        {
+          "heading": "賽璐璐著色風格與受限第三人稱攝影機",
+          "body": "針對 3D 桌遊需要同時兼顧材質辨識度與棋盤全域視野的特性，研究評估了低面數建模配合賽璐璐著色（Cel-Shading）與受限軌道攝影機的組合。",
+          "bullets": [
+            "賽璐璐著色：使用 Three.js 內建 MeshToonMaterial 搭配程序化產生的階梯狀漸層貼圖（NearestFilter），再以輪廓線或柔和環境光襯托中世紀棋盤與建築棋子，無需龐大 PBR 貼圖檔即可保有高辨識度。",
+            "受限第三人稱攝影機：限制極角（Polar Angle）避免穿模至桌面底下、鎖定最小與最大縮放距離並加上平滑阻尼與邊界夾限，確保玩家無論旋轉或推近視角都能迅速判讀資源點與道路歸屬。"
+          ],
+          "table": null
+        },
+        {
+          "heading": "100% 原創音訊架構與替代方案比較",
+          "body": "為避免版權不明素材或外部付費 API 金鑰外洩風險，團隊比較了「Python 物理建模＋Web Audio API 程序化音效」、CC0 免費素材與付費生成式 API 三種路線。",
+          "bullets": [],
+          "table": {
+            "headers": [
+              "音訊方案",
+              "版權與合規性",
+              "部署與外部依賴",
+              "音色控制與品質評價"
+            ],
+            "rows": [
+              [
+                "Python（numpy／scipy Karplus-Strong 合成 BGM）＋ Web Audio API 混音總線與程序化 SFX",
+                "100% 原創生成，無任何第三方授權或商用疑慮",
+                "離線合成音軌並隨靜態檔案打包，運行期零外部 API 依賴",
+                "可精準控制調性、循環接縫與 Master／BGM／SFX 分軌動態壓縮，並支援瀏覽器自動播放解鎖"
+              ],
+              [
+                "CC0 公開免費音效素材庫",
+                "需逐筆保留授權出處並人工核對實際授權條款",
+                "無運行期 API 依賴，但檔案體積與格式需人工轉檔統一",
+                "不同來源素材音色與響度差異大，混音一致化成本較高"
+              ],
+              [
+                "付費生成式音效 API（如 ElevenLabs）",
+                "受限於服務商方案與商業授權條款變動",
+                "若在前端呼叫需代理或冒 API Key 外洩風險，且需持續付費",
+                "單段音質自然，但難以在純靜態無後端環境維持即時低延遲互動"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "高星 GitHub Skill 安全審核結論",
+          "body": "針對社群高關注度的遊戲開發代理規範倉庫（awesome-gamedev-agent-skills 與 threejs-skills），團隊於採用前先進行了結構與安全性審查。",
+          "bullets": [
+            "內容性質確認：核心皆為純 Markdown 撰寫的 SKILL.md 技術規範與檢查清單（涵蓋 Three.js r187 場景初始化、光影材質、射線拾取互動、混音總線與遊戲手感），非黑箱二進位執行檔。",
+            "無後門與外連風險：經檢查未含擅自讀取系統環境變數、回傳遙測或自動下載不明執行碼的指令。",
+            "擇優本地化：僅擷取符合本團隊純 ESM 與離線安全原則的技能模組納入工作區規範，排除強制依賴 React 或 Node 建置鏈的條目。"
+          ],
+          "table": null
+        }
+      ],
+      "sources": [
+        {
+          "title": "Three.js 官方文件：Installation 與 Import Maps",
+          "url": "https://threejs.org/docs/#manual/en/introduction/Installation"
+        },
+        {
+          "title": "MDN Web Docs：Web Audio API 技術文件",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API"
+        },
+        {
+          "title": "NumPy 官方穩定版文件",
+          "url": "https://numpy.org/doc/stable/"
+        },
+        {
+          "title": "SciPy 官方文件",
+          "url": "https://docs.scipy.org/doc/scipy/"
+        },
+        {
+          "title": "GitHub：gamedev-skills/awesome-gamedev-agent-skills",
+          "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills"
+        },
+        {
+          "title": "GitHub：CloudAI-X/threejs-skills",
+          "url": "https://github.com/CloudAI-X/threejs-skills"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#EAE8E3">
+  <meta name="description" content="Antigravity AI 開發團隊公開研究報告庫，收錄平台商業模式、系統架構選型與原創音訊等專題研究結論。">
+  <title>Antigravity AI 開發團隊｜研究報告</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3.5' fill='%23F5F4F0'/%3E%3Cg fill='none' stroke='%231D1D1F' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='2.5' width='4.25' height='4.25' rx='0.8'/%3E%3Crect x='9.25' y='2.5' width='4.25' height='4.25' rx='0.8'/%3E%3Crect x='2.5' y='9.25' width='4.25' height='4.25' rx='0.8'/%3E%3C/g%3E%3Ccircle cx='11.375' cy='11.375' r='2.1' fill='none' stroke='%2328587B' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <header class="telemetry-header">
+    <div class="container telemetry-header__inner">
+      <div class="telemetry-header__left">
+        <div class="telemetry-brand">
+          <span class="telemetry-brand__mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.25" y="2.25" width="4.5" height="4.5" rx="1"></rect>
+              <rect x="9.25" y="2.25" width="4.5" height="4.5" rx="1"></rect>
+              <rect x="2.25" y="9.25" width="4.5" height="4.5" rx="1"></rect>
+              <circle cx="11.5" cy="11.5" r="2.25"></circle>
+            </svg>
+          </span>
+          <h1 id="team-name" class="telemetry-brand__title">Antigravity AI 開發團隊</h1>
+        </div>
+
+        <nav class="site-nav" aria-label="主導覽">
+          <a class="site-nav__link" href="../dashboard/">總覽</a>
+          <a class="site-nav__link" href="../proposals/">提案庫</a>
+          <a class="site-nav__link" href="./" aria-current="page">研究報告</a>
+        </nav>
+      </div>
+
+      <div class="telemetry-meta" aria-label="快照同步資訊">
+        <div class="telemetry-meta__sync">
+          <span class="telemetry-meta__label">最後同步</span>
+          <time id="synced-at" class="telemetry-meta__time mono-num">—</time>
+        </div>
+        <span class="meta-tag">公開安全快照</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container dashboard-main">
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden>
+      <div class="status-banner__content">
+        <span class="status-banner__icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="8" r="6"></circle>
+            <line x1="8" y1="5" x2="8" y2="8.5"></line>
+            <circle cx="8" cy="11" r="0.5" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <p id="status-banner-message" class="status-banner__message"></p>
+      </div>
+      <button id="retry-load-btn" class="action-btn" type="button">重新讀取</button>
+    </div>
+
+    <section class="panel proposals-intro" aria-labelledby="reports-page-heading">
+      <div class="proposals-intro__copy">
+        <h2 id="reports-page-heading" class="proposals-intro__title">技術與商業研究報告</h2>
+        <p class="proposals-intro__desc">彙整團隊於選題、架構設計與發行決策階段的深度查證紀錄，涵蓋研究緣起、關鍵結論、結構化比較與可驗證原始來源。</p>
+      </div>
+      <dl class="proposals-summary proposals-summary--two" aria-label="研究報告統計">
+        <div class="proposals-summary__item">
+          <dt class="proposals-summary__label">研究主題</dt>
+          <dd id="summary-reports-count" class="proposals-summary__value mono-num">—</dd>
+        </div>
+        <div class="proposals-summary__item">
+          <dt class="proposals-summary__label">涵蓋分類</dt>
+          <dd id="summary-categories-count" class="proposals-summary__value mono-num">—</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="reports-section" class="dashboard-section" aria-labelledby="reports-list-heading">
+      <div class="section-header">
+        <h2 id="reports-list-heading" class="section-title">公開研究報告</h2>
+        <span id="reports-count" class="section-meta mono-num">載入中…</span>
+      </div>
+
+      <div id="reports-filter-bar" class="reports-filter-bar" role="group" aria-label="依分類篩選研究報告">
+        <button class="reports-filter-btn reports-filter-btn--active" type="button" data-category="all" aria-pressed="true">
+          <span>全部</span>
+        </button>
+      </div>
+
+      <div id="reports-list" class="proposals-stack">
+        <div class="panel state-box" role="status">
+          <p class="state-box__title">正在讀取公開研究報告</p>
+          <p class="state-box__desc">系統正從公開研究快照載入專題結論與結構化比較表。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__note">僅顯示標記為公開且通過敏感過濾之研究報告，不含內部記憶檔與任何本機憑證。</p>
+      <p class="site-footer__meta mono-num">
+        <span translate="no">Schema</span>
+        <span id="schema-version">—</span>
+      </p>
+    </div>
+  </footer>
+
+  <dialog id="report-detail-dialog" class="detail-dialog detail-dialog--report" aria-labelledby="report-dialog-title" aria-describedby="report-dialog-summary">
+    <div class="detail-dialog__surface">
+      <div class="detail-dialog__header">
+        <div class="detail-dialog__heading">
+          <div class="detail-dialog__title-row">
+            <h2 id="report-dialog-title" class="detail-dialog__title">研究報告詳情</h2>
+            <span id="report-dialog-category" class="meta-tag" hidden></span>
+            <span id="report-dialog-status" class="status-pill status-pill--neutral">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-pill__text">—</span>
+            </span>
+          </div>
+          <p id="report-dialog-meta" class="detail-dialog__progress mono-num"></p>
+        </div>
+        <button id="report-dialog-close" class="icon-close-btn" type="button" aria-label="關閉研究報告詳情">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="4" x2="12" y2="12"></line>
+            <line x1="12" y1="4" x2="4" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="report-dialog-body" class="detail-dialog__body"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="../js/reportsApp.js"></script>
+</body>
+</html>
