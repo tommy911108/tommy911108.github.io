@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0",
-  "syncedAt": "2026-12-16T07:48:26Z",
-  "updatedAt": "2026-12-16T15:50:00+08:00",
+  "syncedAt": "2026-12-16T08:03:59Z",
+  "updatedAt": "2026-12-16T16:10:00+08:00",
   "teamName": "Antigravity AI 開發團隊",
   "quota": {
     "source": "agy usage --json",
     "status": "ok",
     "configured": true,
-    "lastSyncedAt": "2026-12-16T07:48:26Z",
+    "lastSyncedAt": "2026-12-16T08:03:59Z",
     "models": [
       {
         "id": "gemini-weekly",
@@ -22,7 +22,7 @@
         "group": "Gemini Models",
         "name": "Five Hour Limit Remaining",
         "window": "5h",
-        "remainingPct": 69.7,
+        "remainingPct": 65.3,
         "resetAt": "2026-12-16T12:12:39Z"
       },
       {
@@ -236,7 +236,7 @@
         "Python 標準庫公開安全同步器",
         "agy CLI (agy usage --json)"
       ],
-      "nextUp": "v2.3 已上線：新增 /reports/ 研究報告分頁（累計收錄 3 篇深度研究與結構化比較表）並全面加寬詳情彈窗，持續待命收錄後續研究主題",
+      "nextUp": "v2.3 已上線：新增 /reports/ 研究報告分頁（累計收錄 4 篇深度研究與結構化比較表）並全面加寬詳情彈窗，持續待命收錄後續研究主題",
       "milestones": [
         {
           "title": "團隊結構化狀態源建立（status.json）",
@@ -336,6 +336,11 @@
     }
   ],
   "recentActivity": [
+    {
+      "timestamp": "2026-12-16T16:10:00+08:00",
+      "actor": "tech-lead",
+      "summary": "完成《自有 IP 獨立遊戲開發、程式碼保護、Steam 上架全流程與台灣開發者分紅稅務指南》深度研究報告並上架至 /reports/"
+    },
     {
       "timestamp": "2026-12-16T15:50:00+08:00",
       "actor": "tech-lead",
