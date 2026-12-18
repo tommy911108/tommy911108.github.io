@@ -1,20 +1,20 @@
 {
   "schemaVersion": "1.0",
-  "syncedAt": "2026-12-18T15:09:10Z",
-  "updatedAt": "2026-12-18T23:10:00+08:00",
+  "syncedAt": "2026-12-18T15:44:45Z",
+  "updatedAt": "2026-12-18T23:45:00+08:00",
   "teamName": "Antigravity AI 開發團隊",
   "quota": {
     "source": "agy usage --json",
     "status": "ok",
     "configured": true,
-    "lastSyncedAt": "2026-12-18T15:09:10Z",
+    "lastSyncedAt": "2026-12-18T15:44:45Z",
     "models": [
       {
         "id": "gemini-weekly",
         "group": "Gemini Models",
         "name": "Weekly Limit Remaining",
         "window": "weekly",
-        "remainingPct": 71.7,
+        "remainingPct": 62.3,
         "resetAt": "2026-12-25T09:41:34Z"
       },
       {
@@ -22,7 +22,7 @@
         "group": "Gemini Models",
         "name": "Five Hour Limit Remaining",
         "window": "5h",
-        "remainingPct": 92.4,
+        "remainingPct": 62.6,
         "resetAt": "2026-12-18T19:41:34Z"
       },
       {
@@ -38,8 +38,8 @@
         "group": "Claude and GPT models",
         "name": "Five Hour Limit Remaining",
         "window": "5h",
-        "remainingPct": 0,
-        "resetAt": "2026-12-18T15:30:49Z"
+        "remainingPct": 100,
+        "resetAt": null
       }
     ],
     "note": "已透過本機 agy CLI 更新配額快照"
@@ -49,9 +49,9 @@
       "id": "tech-lead",
       "name": "Tech Lead / AI 開發顧問",
       "status": "ready",
-      "currentFocus": "統籌《骰境王國（Dice Dominion）》v0.3 三軌並行升級（3 倍大陸、外海風格化迷霧、原創中世紀音訊、清晰繁中字體與 F9 鎖窗游標）並完成 QA 獨立終審交付",
+      "currentFocus": "統籌《骰境王國（Dice Dominion）》v0.4 雙軌升級（32×22 拓寬有機凹岸與連通內河大陸、暖午後繪本日光＋遠山半島、風擺植栽／紫水晶礦／海域躍魚）並通過 QA 獨立終審交付",
       "upcomingTasks": [
-        "依使用者實機試玩《骰境王國（Dice Dominion）》v0.3 回饋，規劃下一階段建築互動、奇幻兵團與 AI 對手系統",
+        "依使用者實機試玩《骰境王國（Dice Dominion）》v0.4 體驗回饋，推進下一階段建築開發、奇幻兵團與 AI 對手回合",
         "同步推進《金穗群島》階段 3 遠端多人連線排程"
       ],
       "skills": []
@@ -60,7 +60,7 @@
       "id": "builder",
       "name": "程式工程師 / Builder",
       "status": "ready",
-      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.3 Track A 與三軌整合：24×14（336 格）生態群落與內海地圖、HiDPI 縮放、LoL 風格 F9 鎖窗與手繪游標切換、外海迷霧與音訊 Popover 整合（6504 項自動化測試全綠）",
+      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.4 Track A 與整合：32×22（704 格）外海 2+ 圈凹岸與連通內陸河（0 孤立湖）、防成坨生態分布（基礎覆蓋 >85% 且 <=10、礦脈／秘境 <=2）、主城距 >=11、躍魚整合與 12116 項測試全綠",
       "upcomingTasks": [
         "Phase 2：實作奇幻兵團（王國／精靈／哥布林）、移動戰鬥與 AI 對手回合",
         "依試玩回饋擴充建築數值、事件系統與 Steamworks 介面預留"
@@ -85,7 +85,7 @@
       "id": "qa",
       "name": "獨立檢查者 / QA",
       "status": "ready",
-      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.3 獨立終審 PASS：9 項自動化與實機檢查全綠（5194 核心＋95 鏡頭＋1215 UI＋19 音訊獨立驗證、55 檔零警告、7 支 WAV 與 2 枚游標衛生核驗、3 張 1600×900 實機圖驗收）",
+      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.4 獨立終審 PASS：20 支腳本零錯、12116 項套件＋20 未見種子 291 項對抗壓測全綠（0 孤立湖、基礎 >86.8%、稀有 <=2）及 5 支著色器與 3 張 1600×900 實機圖驗收通過",
       "upcomingTasks": [
         "持續以 Headless 測試＋實機視窗截圖把關《骰境王國（Dice Dominion）》後續建築、單位戰鬥與 AI 回合",
         "守護全專案安全脫敏、無豆腐字與零 Script Error 紅線"
@@ -103,7 +103,7 @@
       "id": "designer",
       "name": "美術設計 / UI/UX",
       "status": "ready",
-      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.3 Track B：升級 Noto Serif TC／Noto Sans TC 零裁切清晰字體系統、手繪中世紀自訂雙游標、GLES3 風格化手繪海洋著色器與 20 座遠景迷霧島礁及羽化海霧雲帶",
+      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.4 Track B：暖午後日光護眼色調＋北方連綿遠山與覆林半島、5 支 GLES3 水彩手繪地皮／水波／風擺／紫晶著色器、野生紫水晶礦簇與 28 隻海域躍魚 SeaLife3D",
       "upcomingTasks": [
         "設計王國騎士、精靈弓手與哥布林兵團 3D Q 版棋子造型與戰鬥提示特效",
         "依試玩回饋持續優化六角地景立體細節與字級可讀性"
@@ -153,21 +153,21 @@
     {
       "id": "dice-dominion",
       "name": "骰境王國（Dice Dominion）",
-      "version": "v0.3",
+      "version": "v0.4",
       "repo": "local/dice-dominion",
       "url": "",
       "status": "in_progress",
-      "progress": 40,
+      "progress": 50,
       "envTier": "godot-4-portable",
-      "summary": "以可攜式 Godot 4.8 打造的 Steam 目標自有 IP 3D 中世紀奇幻六角策略遊戲：採低飽和自然消光繪本美術與原創中世紀配樂音效，在 3 倍大 24×14 生態群落大陸與迷霧海域上開局起步，蓋出建築才取得低機率骰號，透過升級逐步收斂至 6/8 黃金高機率。",
+      "summary": "以可攜式 Godot 4.8 打造的 Steam 目標自有 IP 3D 中世紀奇幻六角策略遊戲：採暖午後日光護眼手繪繪本美術與原創中世紀配樂音效，於 32×22（704 格）有機凹岸與蜿蜒連通內河大陸上開局起步，搭配風擺植栽、野生紫水晶礦與海域躍魚，蓋出建築才取得低機率骰號並隨升級收斂至 6/8 黃金高機率。",
       "techStack": [
-        "Godot 4.8-stable + GDScript（gl_compatibility 低飽和消光 3D＋風格化海洋迷霧著色器）",
-        "24×14（336 格）生態群落與內海地圖＋零漂移右鍵鎖點／LoL 邊緣捲動／F9 鎖窗手繪游標",
-        "Noto Serif TC／Noto Sans TC（GRAY AA＋oversampling 2.0＋HiDPI fractional）清晰繁中 HUD",
+        "Godot 4.8-stable + GDScript（gl_compatibility 暖午後繪本 3D＋5 支 GLES3 水彩／風擺／紫晶／水波著色器）",
+        "32×22（704 格）外海 2+ 圈凹岸與連通內河大陸（0 孤立湖＋防成坨生態）＋北方遠山半島與海域躍魚 SeaLife3D",
+        "零漂移右鍵鎖點拖曳＋LoL 邊緣捲動＋F9 鎖窗手繪雙游標＋Noto Serif/Sans TC 清晰繁中 HUD",
         "4 總線音訊架構（Master Limiter）＋7 支 44.1kHz 原創中世紀 WAV 與防耳疲 AudioManager",
-        "6523 項 Headless 自動化測試（5194 核心＋95 鏡頭＋1215 UI＋19 音訊）＋ 1600×900 實機三圖驗收"
+        "12407 項自動化檢查（10799 核心＋96 鏡頭＋1221 UI＋291 QA 20-Seed 壓測）＋ 1600×900 實機三圖驗收"
       ],
-      "nextUp": "v0.3（3 倍大 24×14 生態群落大陸、外海風格化迷霧島礁、原創中世紀 BGM／海風／5 組 SFX、清晰零裁切繁中字體與 F9 鎖窗自訂游標）已終審交付，待使用者試玩體驗後推進下一階段建築互動與奇幻兵團系統",
+      "nextUp": "v0.4（32×22 拓寬有機凹岸與連通內河大陸、防成坨生態、暖午後護眼日光＋北方遠山半島、水彩地皮／風擺草樹／野生紫水晶礦與海域躍魚）已終審交付，待使用者試玩後推進 Phase 2 建築互動與奇幻兵團系統",
       "milestones": [
         {
           "title": "建置可攜 Godot 4.8 環境、安裝 5 項技能與遊戲構思書",
@@ -187,6 +187,10 @@
         },
         {
           "title": "Phase 1.8：3 倍大 24×14 群落大陸、外海迷霧島礁、原創中世紀音訊、清晰繁中字體與 F9 鎖窗游標（v0.3）",
+          "done": true
+        },
+        {
+          "title": "Phase 1.9：32×22 凹岸與連通內河、防成坨生態、暖午後日光遠山、水彩手繪地皮、風擺植栽／紫晶礦與躍魚（v0.4）",
           "done": true
         },
         {
@@ -229,6 +233,17 @@
             "外海風格化水面與遠景迷霧：撰寫 GLES3 相容手繪波紋海洋著色器與 OuterBackdrop3D，環繞主大陸佈置 20 座低飽和霧色島礁剪影與羽化半透明海霧雲帶，結合柔和深度霧告別純色外框",
             "清晰無裁切繁中字體與中世紀自訂游標：啟用 HiDPI 與 fractional 縮放，升級 Noto Serif TC／Noto Sans TC（GRAY AA、oversampling 2.0、上下留白 spacing 2）徹底消除糊字與筆劃微切；新增 36×36 手繪象牙金指針與右鍵拖曳黃銅羅盤雙游標，並實作 LoL 風格 F9 視窗游標鎖定（失焦／無頭自動釋放）",
             "原創中世紀音訊系統：建立 4 總線架構（Master Limiter／Music／Ambience／SFX）與 Python 物理建模合成 7 支 44.1kHz 無縫 WAV（32 秒 D 多利亞配樂、16 秒海風微浪與 5 組互動 SFX，tile_hover 具 65ms 冷卻防耳疲），頂列新增不遮擋之音訊控制 Popover，全套 9 項 QA 實測與 6523 項自動化檢查終審 PASS"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "version": "v0.4",
+          "title": "32×22 有機凹岸與連通內河大陸、防成坨生態、暖午後護眼遠山、手繪植栽／紫晶礦與躍魚",
+          "items": [
+            "32×22（704 格）有機大陸與連通水文：外海固定拓寬 2+ 圈並於第 3–4 圈以多頻海灣／岬角雕出明顯凹凸海岸；移除孤立內陸湖改以 2–3 條 1 格寬蜿蜒 5–9 格連通外海內陸河貫穿內陸，雙重連通不動點數學保證單一陸地塊與 0 孤立湖，主城間距提升至 >= 11 並適配鏡頭（MAX_ZOOM 76、far 420）",
+            "防成坨生態分布規則：三大基礎地皮（草原／林地／山丘）穿插覆蓋 >85% 且單塊嚴格 <= 10 格，稀有礦脈與秘境調降至 ~7.4%／~5.6% 且連通上限嚴格 <= 2 格",
+            "暖午後繪本日光與遠景山脈：全面消除畫面偏藍疲勞感，轉向暖羊皮紙日光（#FAF0DC）與暖霧（#DDD6C4）、低飽和灰海綠藍手繪水面與遠距航海經緯線，並於北方與遠側佈置連綿遠山脈、覆林半島、暖沙洲群島與羽化暖白雲帶",
+            "生動動態地皮細節：實作 5 支 GLES3 著色器（水彩紙感每格色偏地皮、柔波水光、風擺草葉與松橡樹冠、秘境野生紫水晶礦簇＋公轉浮空碎晶），並整合 SeaLife3D（28 隻海域／河道弧線躍魚＋36 槽擴散漣漪）；通過 12116 項套件＋20 未見種子 291 項 QA 對抗壓測與三張 1600×900 實機圖終審 PASS"
           ]
         }
       ]
@@ -429,6 +444,26 @@
     }
   ],
   "recentActivity": [
+    {
+      "timestamp": "2026-12-18T23:45:00+08:00",
+      "actor": "builder",
+      "summary": "完成《骰境王國（Dice Dominion）》v0.4 收尾同步、三倉庫提交與線上儀表板發佈（32×22 凹岸內河大陸、防成坨生態與 SeaLife3D 整合）"
+    },
+    {
+      "timestamp": "2026-12-18T23:43:00+08:00",
+      "actor": "qa",
+      "summary": "《骰境王國（Dice Dominion）》v0.4 獨立終審 PASS：12116 項套件＋20 未見種子 291 項對抗壓測全綠（0 孤立湖、稀有 <=2）及 5 著色器與 3 張 1600×900 實機圖全過"
+    },
+    {
+      "timestamp": "2026-12-18T23:39:00+08:00",
+      "actor": "designer",
+      "summary": "完成《骰境王國（Dice Dominion）》v0.4 暖午後日光護眼氛圍、北方遠山半島、5 支 GLES3 水彩／風擺／紫晶著色器與 28 隻海域躍魚實機精修"
+    },
+    {
+      "timestamp": "2026-12-18T23:29:00+08:00",
+      "actor": "tech-lead",
+      "summary": "啟動《骰境王國（Dice Dominion）》v0.4 雙軌零重疊並行升級（32×22 凹岸連通內河＋防成坨生態＋暖午後日光遠山＋動態植栽／紫水晶／躍魚）"
+    },
     {
       "timestamp": "2026-12-18T23:10:00+08:00",
       "actor": "builder",
