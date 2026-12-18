@@ -1,20 +1,20 @@
 {
   "schemaVersion": "1.0",
-  "syncedAt": "2026-12-18T16:31:44Z",
-  "updatedAt": "2026-12-19T00:30:00+08:00",
+  "syncedAt": "2026-12-18T17:24:08Z",
+  "updatedAt": "2026-12-19T01:23:00+08:00",
   "teamName": "Antigravity AI 開發團隊",
   "quota": {
     "source": "agy usage --json",
     "status": "ok",
     "configured": true,
-    "lastSyncedAt": "2026-12-18T16:31:44Z",
+    "lastSyncedAt": "2026-12-18T17:24:08Z",
     "models": [
       {
         "id": "gemini-weekly",
         "group": "Gemini Models",
         "name": "Weekly Limit Remaining",
         "window": "weekly",
-        "remainingPct": 59.1,
+        "remainingPct": 48.3,
         "resetAt": "2026-12-25T09:41:34Z"
       },
       {
@@ -22,7 +22,7 @@
         "group": "Gemini Models",
         "name": "Five Hour Limit Remaining",
         "window": "5h",
-        "remainingPct": 47.8,
+        "remainingPct": 9.3,
         "resetAt": "2026-12-18T19:41:34Z"
       },
       {
@@ -49,9 +49,9 @@
       "id": "tech-lead",
       "name": "Tech Lead / AI 開發顧問",
       "status": "ready",
-      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.4.1 視覺與動態細節精修（草原放大、風擺同調強化、山丘風旗、皇家紫晶秘境與露頭金屬鐵礦脈）QA 複審 PASS 交付",
+      "currentFocus": "統籌《骰境王國（Dice Dominion）》v0.5 三軌交付（Godot 4 3D 物理雙骰互動、背景景深暗化與骨木骰音效）並定調「白天發展（3 骰入夜）＋夜晚單英雄攻城」日夜核心大方向",
       "upcomingTasks": [
-        "依使用者實機試玩《骰境王國（Dice Dominion）》v0.4.1 體驗回饋，推進 Phase 2 建築互動、奇幻兵團與 AI 對手回合",
+        "依使用者試玩 v0.5 物理擲骰手感後，細化「白天發展（每擲骰 3 次入夜）＋夜晚單英雄操控進攻城鎮」核心循環規格",
         "同步推進《金穗群島》階段 3 遠端多人連線排程"
       ],
       "skills": []
@@ -60,10 +60,10 @@
       "id": "builder",
       "name": "程式工程師 / Builder",
       "status": "ready",
-      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.4.1 收尾同步與三倉庫發佈（延續 v0.4 32×22 凹岸內河大陸、防成坨生態與 SeaLife3D 整合）",
+      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.5 Track A 與三軌整合：Godot 4 3D 物理雙骰競技場、6 面封閉反彈牆、抓取晃動互撞與拋擲、景深模糊覆蓋層、鏡頭抑制與 12183 項測試全綠",
       "upcomingTasks": [
-        "Phase 2：實作奇幻兵團（王國／精靈／哥布林）、移動戰鬥與 AI 對手回合",
-        "依試玩回饋擴充建築數值、事件系統與 Steamworks 介面預留"
+        "Phase 2：實作白天發展（每擲骰 3 次入夜）建築資源循環與夜晚單英雄操控進攻城鎮系統",
+        "依試玩回饋擴充對手 AI 與 Steamworks 介面預留"
       ],
       "skills": [
         "test-driven-development",
@@ -85,9 +85,9 @@
       "id": "qa",
       "name": "獨立檢查者 / QA",
       "status": "ready",
-      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.4.1 獨立複審 PASS：首輪攔截並驗證修復躍魚縮放覆寫與複合植栽風擺不同步缺陷，46 項獨立動畫探針、12116 項套件與 3 張 1600×900 實機圖全過",
+      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.5 三軌獨立終審 PASS：11 項檢查全綠（24 腳本、75 檔零錯警、12183 項專案測試＋69 項獨立三軌對抗探針、11 支 WAV 與 6 張 1600×900 實機圖驗收）",
       "upcomingTasks": [
-        "持續以 Headless 測試＋實機視窗截圖把關《骰境王國（Dice Dominion）》後續建築、單位戰鬥與 AI 回合",
+        "持續以 Headless 測試＋實機視窗截圖把關《骰境王國（Dice Dominion）》Phase 2 日夜循環與單英雄攻城",
         "守護全專案安全脫敏、無豆腐字與零 Script Error 紅線"
       ],
       "skills": [
@@ -103,10 +103,10 @@
       "id": "designer",
       "name": "美術設計 / UI/UX",
       "status": "ready",
-      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.4.1 視覺精修：草原物件放大 1.4–1.6×、複合風擺振幅強化且全家族同調、山丘風標小旗、皇家紫晶秘境、露頭金屬閃光鐵礦脈與躍魚縮放修復",
+      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.5 Track B：13 採樣 GLES3 背景模糊暗化著色器、雕骨暖象牙與古銅金倒角 3D 雙骰（單一真相面表＋投影偏移接觸陰影）與中央古銅金牌點數樣式",
       "upcomingTasks": [
-        "設計王國騎士、精靈弓手與哥布林兵團 3D Q 版棋子造型與戰鬥提示特效",
-        "依試玩回饋持續優化六角地景立體細節與字級可讀性"
+        "設計日夜轉換光影氛圍（白晝暖陽 → 夜晚星月火把）與單英雄攻城 3D 角色模型與特效",
+        "依試玩回饋持續優化六角地景與互動介面細節"
       ],
       "skills": [
         "frontend-design",
@@ -138,9 +138,9 @@
       "id": "sound-designer",
       "name": "音效配樂師 / Sound Designer",
       "status": "ready",
-      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.3 Track C：4 總線混音架構（Master Limiter／Music／Ambience／SFX）、7 支 44.1kHz 無縫循環原創中世紀 WAV（32 秒多利亞 BGM、16 秒海風與 5 組互動 SFX）與防耳疲 AudioManager（QA PASS）",
+      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.5 Track C：新增 4 支 44.1kHz 原創骨木桌遊骰子音效（抓起／骨骰互撞／木框彈回／揭曉和弦，全 11 支零削波）與 AudioManager.play_sfx_scaled 動態響度及 45ms 冷卻節流",
       "upcomingTasks": [
-        "為《骰境王國（Dice Dominion）》Phase 2 建築建造、升級收斂與奇幻兵團戰鬥擴充互動音效",
+        "為《骰境王國（Dice Dominion）》Phase 2 日夜切換轉場配樂、單英雄攻城戰鬥與建築升級擴充音效",
         "視需要推進《金穗群島》階段 3 多人連線房間通知音效設計"
       ],
       "skills": [
@@ -153,40 +153,36 @@
     {
       "id": "dice-dominion",
       "name": "骰境王國（Dice Dominion）",
-      "version": "v0.4.1",
+      "version": "v0.5",
       "repo": "local/dice-dominion",
       "url": "",
       "status": "in_progress",
-      "progress": 55,
+      "progress": 65,
       "envTier": "godot-4-portable",
-      "summary": "以可攜式 Godot 4.8 打造的 Steam 目標自有 IP 3D 中世紀奇幻六角策略遊戲：採暖午後日光護眼手繪繪本美術與原創中世紀配樂音效，於 32×22（704 格）有機凹岸與蜿蜒連通內河大陸上開局起步，搭配明顯風擺草原／林地／山丘風標、皇家紫晶秘境、金屬閃光鐵礦露頭與海域躍魚。",
+      "summary": "以可攜式 Godot 4.8 打造的 Steam 目標自有 IP 3D 中世紀奇幻六角策略遊戲：結合暖午後手繪繪本 32×22 有機大陸、真實 3D 剛體物理雙骰互動（抓起晃動互撞、依揮速甩擲撞邊反彈與景深暗化）與原創中世紀音訊；後續推進「白天發展（每擲骰 3 次進入夜晚）＋夜晚單英雄操控進攻其他城鎮」核心日夜玩法循環。",
       "techStack": [
-        "Godot 4.8-stable + GDScript（gl_compatibility 暖午後繪本 3D＋6 支 GLES3 水彩／風擺／紫晶／金屬礦光／水波著色器）",
+        "Godot 4.8-stable + GDScript（gl_compatibility 暖午後繪本 3D＋7 支 GLES3 水彩／風擺／紫晶／礦光／水波／景深模糊著色器）",
+        "Godot 4 內建 3D 剛體物理雙骰（獨立透明 SubViewport＋6 面螢幕反投影彈力牆＋雕骨古銅金骰＋防瞬移結算與歸位）",
         "32×22（704 格）外海 2+ 圈凹岸與連通內河大陸（0 孤立湖＋防成坨生態）＋北方遠山半島與海域躍魚 SeaLife3D",
-        "零漂移右鍵鎖點拖曳＋LoL 邊緣捲動＋F9 鎖窗手繪雙游標＋Noto Serif/Sans TC 清晰繁中 HUD",
-        "4 總線音訊架構（Master Limiter）＋7 支 44.1kHz 原創中世紀 WAV 與防耳疲 AudioManager",
-        "12453 項自動化與探針檢查（10799 核心＋96 鏡頭＋1221 UI＋291 壓測＋46 動畫探針）＋ 1600×900 實機三圖驗收"
+        "4 總線音訊架構（Master Limiter）＋11 支 44.1kHz 原創中世紀 WAV（含 4 組骨木骰互動音效與 play_sfx_scaled）",
+        "12252 項測試與獨立探針（10799 核心＋96 鏡頭＋1221 UI＋67 物理雙骰＋69 QA 三軌探針）＋ 6 張 1600×900 實機圖驗收"
       ],
-      "nextUp": "v0.4.1（草原放大、全家族同調大振幅風擺、山丘風標小旗、皇家紫晶秘境、金屬閃光鐵礦露頭與躍魚增強）已通過 QA 獨立複審交付，待使用者試玩後推進 Phase 2 建築互動與奇幻兵團系統",
+      "nextUp": "v0.5 3D 物理雙骰互動系統已通過 QA 三軌終審交付；下一階段（Phase 2）將進入「白天發展（每擲骰 3 次進入夜晚）＋夜晚單英雄操控進攻其他城鎮」核心日夜玩法設計與實作",
       "milestones": [
         {
           "title": "建置可攜 Godot 4.8 環境、安裝 5 項技能與遊戲構思書",
           "done": true
         },
         {
-          "title": "Phase 1：14×8 六角大陸核心規則 TDD 與 3D 主城／建築建模",
+          "title": "Phase 1：14×8 六角大陸核心規則 TDD 與 3D 主城／建築建模（v0.1）",
           "done": true
         },
         {
-          "title": "Phase 1：繁中羊皮紙 HUD、啟動捷徑與實機渲染視覺打磨（v0.1）",
+          "title": "Phase 1.5：正式定名、零漂移鎖點運鏡與邊緣捲動、消光六地皮／主城與極簡懸停 HUD（v0.2）",
           "done": true
         },
         {
-          "title": "Phase 1.5：正式定名、右鍵鎖點與邊緣捲動、消光六地皮／主城精細建模與極簡懸停 HUD（v0.2）",
-          "done": true
-        },
-        {
-          "title": "Phase 1.8：3 倍大 24×14 群落大陸、外海迷霧島礁、原創中世紀音訊、清晰繁中字體與 F9 鎖窗游標（v0.3）",
+          "title": "Phase 1.8：3 倍大 24×14 群落大陸、外海迷霧、原創中世紀音訊、清晰繁中字體與 F9 鎖窗游標（v0.3）",
           "done": true
         },
         {
@@ -194,7 +190,11 @@
           "done": true
         },
         {
-          "title": "Phase 2：奇幻兵團（王國／精靈／哥布林）、戰鬥與 AI 對手",
+          "title": "Phase 1.95：Godot 4 內建 3D 物理雙骰互動（抓起晃動互撞、依速甩擲反彈、背景景深暗化、古銅金牌與骨木骰音效）（v0.5）",
+          "done": true
+        },
+        {
+          "title": "Phase 2：白天發展（每擲骰 3 次入夜）＋夜晚單英雄操控進攻城鎮與 AI 對手",
           "done": false
         },
         {
@@ -255,6 +255,17 @@
             "強化整體動態與新增山丘風旗：foliage_sway 改用柔順 pow(h_t, 1.35) 並放大草原／林地風擺 2.5×–3.0×、統一全家族複合部件 sway_speed（草花 2.25／松樹 1.74／橡樹 1.68）徹底杜絕長時間反相分離；山丘新增金黃擺動芒草與未佔領高處之紅／金中世紀布質風標小旗",
             "稀有資源地皮高辨識度升級：秘境改採繪本薰衣草紫岩與 1.2× 皇家紫晶簇（#7B3FB8 → #B578EA，浮空碎晶放大 1.3× 加速公轉）；礦脈改採鐵藍暗頁岩佐暖鏽銅礦底並新增 GLES3 金屬閃耀 ore_glint 著色器，山壁鑲嵌 4 處露頭鐵礦與放大礦坑礦車",
             "修復 SeaLife3D 魚體放大被 Basis.looking_at() 歸一覆寫之缺陷（穩定保持 1.32–1.68 縮放與 +25% 躍弧），經 QA 46 項獨立動畫探針、12116 項套件與三張 1600×900 實機圖複審 PASS"
+          ]
+        },
+        {
+          "date": "2026-12-19",
+          "version": "v0.5",
+          "title": "Godot 4 內建 3D 物理雙骰互動系統、背景景深模糊暗化、古銅金點數牌與原創骨木骰音效",
+          "items": [
+            "獨立透明 SubViewport 3D 物理雙骰競技場（DiceArena3D + DiceOverlay）：以 Godot 4 內建 RigidBody3D 與 6 面動態螢幕反投影高彈牆建置，僅右下角 240×170 攔截左鍵不干擾地圖，互動期間自動抑制鏡頭平移旋轉與地皮懸停",
+            "真實手感物理互動狀態流：左鍵抓起雙骰懸空（y=2.6）以彈簧阻尼跟隨滑鼠劇烈晃動與空中真實互撞，依 90ms 滑動視窗揮速轉化為 [5, 38] 拋擲初速高速撞牆反彈不越界，穩定防斜靠結算後鎖定精準桌面姿勢（零瞬移）並於展示後平滑弧線歸位右下角且保留擲出點數朝上",
+            "背景景深暗化與雕骨雙骰美術：新增 GLES3 13 點圓盤模糊暗化著色器（零 textureLod 依賴）、霧面暖象牙與古銅金倒角 Die3D（單一真相面表對面和 7＋浮空投影偏移接觸陰影）及中央古銅金框羊皮紙總點數與明細徽章",
+            "新增 4 支 44.1kHz 原創骨木骰子音效（抓起／骨骰互撞／木框彈回／揭曉和弦，全 11 支 WAV 零削波）與 AudioManager.play_sfx_scaled 依衝擊速度動態調音及 45ms 冷卻節流；通過 12183 項專案測試＋69 項獨立 QA 三軌探針與 6 張 1600×900 實機圖終審 PASS"
           ]
         }
       ]
@@ -455,6 +466,26 @@
     }
   ],
   "recentActivity": [
+    {
+      "timestamp": "2026-12-19T01:23:00+08:00",
+      "actor": "builder",
+      "summary": "完成《骰境王國（Dice Dominion）》v0.5 收尾同步、三倉庫提交與線上儀表板發佈（3D 物理雙骰、景深暗化與骨木骰音效整合）"
+    },
+    {
+      "timestamp": "2026-12-19T01:22:00+08:00",
+      "actor": "qa",
+      "summary": "《骰境王國（Dice Dominion）》v0.5 三軌獨立終審 PASS：12183 項測試＋69 項獨立探針、11 支 WAV 與 6 張 1600×900 實機圖全過"
+    },
+    {
+      "timestamp": "2026-12-19T01:18:00+08:00",
+      "actor": "designer",
+      "summary": "完成《骰境王國（Dice Dominion）》v0.5 景深模糊暗化著色器、雕骨古銅金 3D 雙骰、投影偏移接觸陰影與中央羊皮紙點數牌實機驗收"
+    },
+    {
+      "timestamp": "2026-12-19T01:03:00+08:00",
+      "actor": "sound-designer",
+      "summary": "完成《骰境王國（Dice Dominion）》v0.5 四支 44.1kHz 原創骨木骰音效（抓起／互撞／撞框／揭曉和弦）與 play_sfx_scaled 動態響度冷卻節流"
+    },
     {
       "timestamp": "2026-12-19T00:30:00+08:00",
       "actor": "builder",
