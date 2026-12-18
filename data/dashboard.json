@@ -1,20 +1,20 @@
 {
   "schemaVersion": "1.0",
-  "syncedAt": "2026-12-18T10:46:24Z",
-  "updatedAt": "2026-12-18T18:45:00+08:00",
+  "syncedAt": "2026-12-18T15:09:10Z",
+  "updatedAt": "2026-12-18T23:10:00+08:00",
   "teamName": "Antigravity AI 開發團隊",
   "quota": {
     "source": "agy usage --json",
     "status": "ok",
     "configured": true,
-    "lastSyncedAt": "2026-12-18T10:46:24Z",
+    "lastSyncedAt": "2026-12-18T15:09:10Z",
     "models": [
       {
         "id": "gemini-weekly",
         "group": "Gemini Models",
         "name": "Weekly Limit Remaining",
         "window": "weekly",
-        "remainingPct": 81.3,
+        "remainingPct": 71.7,
         "resetAt": "2026-12-25T09:41:34Z"
       },
       {
@@ -22,15 +22,15 @@
         "group": "Gemini Models",
         "name": "Five Hour Limit Remaining",
         "window": "5h",
-        "remainingPct": 35,
-        "resetAt": "2026-12-18T14:41:34Z"
+        "remainingPct": 92.4,
+        "resetAt": "2026-12-18T19:41:34Z"
       },
       {
         "id": "3p-weekly",
         "group": "Claude and GPT models",
         "name": "Weekly Limit Remaining",
         "window": "weekly",
-        "remainingPct": 82.5,
+        "remainingPct": 50,
         "resetAt": "2026-12-25T10:30:49Z"
       },
       {
@@ -38,7 +38,7 @@
         "group": "Claude and GPT models",
         "name": "Five Hour Limit Remaining",
         "window": "5h",
-        "remainingPct": 64.9,
+        "remainingPct": 0,
         "resetAt": "2026-12-18T15:30:49Z"
       }
     ],
@@ -49,9 +49,9 @@
       "id": "tech-lead",
       "name": "Tech Lead / AI 開發顧問",
       "status": "ready",
-      "currentFocus": "統籌《骰境王國（Dice Dominion）》正式定名與 v0.2 雙軌升級（運鏡重塑、消光繪本地皮建模與極簡懸停 HUD）並完成 QA 終審交付",
+      "currentFocus": "統籌《骰境王國（Dice Dominion）》v0.3 三軌並行升級（3 倍大陸、外海風格化迷霧、原創中世紀音訊、清晰繁中字體與 F9 鎖窗游標）並完成 QA 獨立終審交付",
       "upcomingTasks": [
-        "依使用者實機試玩《骰境王國（Dice Dominion）》v0.2 手感回饋，規劃下一階段建築互動與奇幻兵團戰鬥系統",
+        "依使用者實機試玩《骰境王國（Dice Dominion）》v0.3 回饋，規劃下一階段建築互動、奇幻兵團與 AI 對手系統",
         "同步推進《金穗群島》階段 3 遠端多人連線排程"
       ],
       "skills": []
@@ -60,7 +60,7 @@
       "id": "builder",
       "name": "程式工程師 / Builder",
       "status": "ready",
-      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.2 軌 A：零漂移右鍵鎖點拖曳、LoL 螢幕邊緣捲動、極簡右上懸停地皮資訊卡與 2831 項全綠自動化測試",
+      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.3 Track A 與三軌整合：24×14（336 格）生態群落與內海地圖、HiDPI 縮放、LoL 風格 F9 鎖窗與手繪游標切換、外海迷霧與音訊 Popover 整合（6504 項自動化測試全綠）",
       "upcomingTasks": [
         "Phase 2：實作奇幻兵團（王國／精靈／哥布林）、移動戰鬥與 AI 對手回合",
         "依試玩回饋擴充建築數值、事件系統與 Steamworks 介面預留"
@@ -85,7 +85,7 @@
       "id": "qa",
       "name": "獨立檢查者 / QA",
       "status": "ready",
-      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.2 獨立終審 PASS：8 項自動化與實機檢查全綠（1831 核心＋921 UI＋79 鏡頭測試、36 檔零警告、3 張 1600×900 實機重拍驗收）",
+      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.3 獨立終審 PASS：9 項自動化與實機檢查全綠（5194 核心＋95 鏡頭＋1215 UI＋19 音訊獨立驗證、55 檔零警告、7 支 WAV 與 2 枚游標衛生核驗、3 張 1600×900 實機圖驗收）",
       "upcomingTasks": [
         "持續以 Headless 測試＋實機視窗截圖把關《骰境王國（Dice Dominion）》後續建築、單位戰鬥與 AI 回合",
         "守護全專案安全脫敏、無豆腐字與零 Script Error 紅線"
@@ -103,7 +103,7 @@
       "id": "designer",
       "name": "美術設計 / UI/UX",
       "status": "ready",
-      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.2 軌 B：全面消光低飽和繪本色票與暖晨光調校、六地皮高低差與精細微縮景觀、多組件主城建模與柔和羊皮紙 HUD 打磨",
+      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.3 Track B：升級 Noto Serif TC／Noto Sans TC 零裁切清晰字體系統、手繪中世紀自訂雙游標、GLES3 風格化手繪海洋著色器與 20 座遠景迷霧島礁及羽化海霧雲帶",
       "upcomingTasks": [
         "設計王國騎士、精靈弓手與哥布林兵團 3D Q 版棋子造型與戰鬥提示特效",
         "依試玩回饋持續優化六角地景立體細節與字級可讀性"
@@ -138,10 +138,10 @@
       "id": "sound-designer",
       "name": "音效配樂師 / Sound Designer",
       "status": "ready",
-      "currentFocus": "完成《金穗群島》v0.3 兩首 Karplus-Strong 無縫循環中世紀 BGM、Web Audio 混音總線與 13 種防疲勞程序化 SFX（QA PASS）",
+      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.3 Track C：4 總線混音架構（Master Limiter／Music／Ambience／SFX）、7 支 44.1kHz 無縫循環原創中世紀 WAV（32 秒多利亞 BGM、16 秒海風與 5 組互動 SFX）與防耳疲 AudioManager（QA PASS）",
       "upcomingTasks": [
-        "階段 3 多人連線房間通知音、玩家進出與倒數提醒音效設計",
-        "依使用者試玩回饋微調 BGM／SFX 混音平衡"
+        "為《骰境王國（Dice Dominion）》Phase 2 建築建造、升級收斂與奇幻兵團戰鬥擴充互動音效",
+        "視需要推進《金穗群島》階段 3 多人連線房間通知音效設計"
       ],
       "skills": [
         "audio-design",
@@ -153,20 +153,21 @@
     {
       "id": "dice-dominion",
       "name": "骰境王國（Dice Dominion）",
-      "version": "v0.2",
+      "version": "v0.3",
       "repo": "local/dice-dominion",
       "url": "",
       "status": "in_progress",
-      "progress": 30,
+      "progress": 40,
       "envTier": "godot-4-portable",
-      "summary": "以可攜式 Godot 4.8 打造的 Steam 目標自有 IP 3D 中世紀奇幻六角策略遊戲：採低飽和自然消光繪本美術，開局全空地起步，蓋出建築才取得低機率骰號，透過升級逐步收斂至 6/8 黃金高機率，融入人類王國、精靈與哥布林奇幻世界觀。",
+      "summary": "以可攜式 Godot 4.8 打造的 Steam 目標自有 IP 3D 中世紀奇幻六角策略遊戲：採低飽和自然消光繪本美術與原創中世紀配樂音效，在 3 倍大 24×14 生態群落大陸與迷霧海域上開局起步，蓋出建築才取得低機率骰號，透過升級逐步收斂至 6/8 黃金高機率。",
       "techStack": [
-        "Godot 4.8-stable + GDScript（gl_compatibility 低飽和消光繪本 3D）",
-        "零漂移右鍵鎖點拖曳＋LoL 24px 邊緣捲動運鏡與即時懸停地皮檢視",
-        "純邏輯模擬核心 scripts/core/（零場景相依，預留 AI 與 Steam 多人）",
-        "2831 項 Headless 自動化測試（1831 核心＋921 UI＋79 鏡頭）＋ 1600×900 實機三圖驗收"
+        "Godot 4.8-stable + GDScript（gl_compatibility 低飽和消光 3D＋風格化海洋迷霧著色器）",
+        "24×14（336 格）生態群落與內海地圖＋零漂移右鍵鎖點／LoL 邊緣捲動／F9 鎖窗手繪游標",
+        "Noto Serif TC／Noto Sans TC（GRAY AA＋oversampling 2.0＋HiDPI fractional）清晰繁中 HUD",
+        "4 總線音訊架構（Master Limiter）＋7 支 44.1kHz 原創中世紀 WAV 與防耳疲 AudioManager",
+        "6523 項 Headless 自動化測試（5194 核心＋95 鏡頭＋1215 UI＋19 音訊）＋ 1600×900 實機三圖驗收"
       ],
-      "nextUp": "v0.2（正式定名、右鍵鎖點拖曳＋邊緣捲動、低飽和消光六地皮／主城 3D 建模與極簡右上懸停 HUD）已終審交付，待使用者試玩體驗後推進下一階段建築互動與奇幻兵團系統",
+      "nextUp": "v0.3（3 倍大 24×14 生態群落大陸、外海風格化迷霧島礁、原創中世紀 BGM／海風／5 組 SFX、清晰零裁切繁中字體與 F9 鎖窗自訂游標）已終審交付，待使用者試玩體驗後推進下一階段建築互動與奇幻兵團系統",
       "milestones": [
         {
           "title": "建置可攜 Godot 4.8 環境、安裝 5 項技能與遊戲構思書",
@@ -185,11 +186,15 @@
           "done": true
         },
         {
+          "title": "Phase 1.8：3 倍大 24×14 群落大陸、外海迷霧島礁、原創中世紀音訊、清晰繁中字體與 F9 鎖窗游標（v0.3）",
+          "done": true
+        },
+        {
           "title": "Phase 2：奇幻兵團（王國／精靈／哥布林）、戰鬥與 AI 對手",
           "done": false
         },
         {
-          "title": "Phase 3：Steamworks 多人連線、原創音訊與 Steam 商店頁準備",
+          "title": "Phase 3：Steamworks 多人連線、進階音訊與 Steam 商店頁準備",
           "done": false
         }
       ],
@@ -213,6 +218,17 @@
             "重塑攝影機運鏡：實作零漂移「右鍵鎖點地面平面求交拖曳」（跨視角實測誤差 < 0.01、拖曳期間零 lerp 覆寫）與英雄聯盟式 24px 螢幕邊緣自動捲動",
             "全面轉向低飽和度自然消光繪本質感（SPECULAR_DISABLED＋柔霧暖晨光），重製六大基礎地皮高低差微縮景觀與多組件 3D 陣營主城（雙層石基、四角箭窗塔樓、石拱門、雙尾旗幟與零黑框清晰主城名牌）",
             "徹底移除左下事件欄與右下擲骰面板，精簡為頂部標題操作列與右上 336px 即時懸停地皮資訊卡（滑鼠移過或鏡頭移動皆即時刷新），通過 2831 項自動化測試與三張 1600×900 實機重拍 QA 終審 PASS"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "version": "v0.3",
+          "title": "3 倍大 24×14 生態群落大陸、外海迷霧島礁、原創中世紀音訊、清晰繁中字體與 F9 鎖窗游標",
+          "items": [
+            "3 倍大地圖擴編：升級為 24×14（336 格）寬長型大陸，導入 22 種子連續生態群落、自然凹灣海岸、中央內海與 BFS 主陸連通保證，主城間距擴大至 >= 9 格並動態適配攝影機邊界與縮放（MAX_ZOOM 58）",
+            "外海風格化水面與遠景迷霧：撰寫 GLES3 相容手繪波紋海洋著色器與 OuterBackdrop3D，環繞主大陸佈置 20 座低飽和霧色島礁剪影與羽化半透明海霧雲帶，結合柔和深度霧告別純色外框",
+            "清晰無裁切繁中字體與中世紀自訂游標：啟用 HiDPI 與 fractional 縮放，升級 Noto Serif TC／Noto Sans TC（GRAY AA、oversampling 2.0、上下留白 spacing 2）徹底消除糊字與筆劃微切；新增 36×36 手繪象牙金指針與右鍵拖曳黃銅羅盤雙游標，並實作 LoL 風格 F9 視窗游標鎖定（失焦／無頭自動釋放）",
+            "原創中世紀音訊系統：建立 4 總線架構（Master Limiter／Music／Ambience／SFX）與 Python 物理建模合成 7 支 44.1kHz 無縫 WAV（32 秒 D 多利亞配樂、16 秒海風微浪與 5 組互動 SFX，tile_hover 具 65ms 冷卻防耳疲），頂列新增不遮擋之音訊控制 Popover，全套 9 項 QA 實測與 6523 項自動化檢查終審 PASS"
           ]
         }
       ]
@@ -413,6 +429,31 @@
     }
   ],
   "recentActivity": [
+    {
+      "timestamp": "2026-12-18T23:10:00+08:00",
+      "actor": "builder",
+      "summary": "完成《骰境王國（Dice Dominion）》v0.3 收尾整合、三倉庫提交與線上儀表板同步發佈（6523 項自動化檢查全綠）"
+    },
+    {
+      "timestamp": "2026-12-18T19:16:00+08:00",
+      "actor": "qa",
+      "summary": "《骰境王國（Dice Dominion）》v0.3 獨立終審 PASS：9 項自動化與實機檢查全綠（5194 核心＋95 鏡頭＋1215 UI＋19 音訊驗證、55 檔零警告、7 WAV／2 游標與 3 張 1600×900 實機圖全過）"
+    },
+    {
+      "timestamp": "2026-12-18T19:14:00+08:00",
+      "actor": "designer",
+      "summary": "完成《骰境王國（Dice Dominion）》v0.3 Noto Serif／Sans TC 清晰零裁切字體、中世紀雙手繪游標、風格化海洋與羽化迷霧島礁實機精修"
+    },
+    {
+      "timestamp": "2026-12-18T19:09:00+08:00",
+      "actor": "sound-designer",
+      "summary": "完成《骰境王國（Dice Dominion）》v0.3 四總線音訊架構、7 支 44.1kHz 無縫循環原創中世紀 WAV（多利亞 BGM、海風與 5 組 SFX）與防耳疲 AudioManager"
+    },
+    {
+      "timestamp": "2026-12-18T19:02:00+08:00",
+      "actor": "tech-lead",
+      "summary": "啟動《骰境王國（Dice Dominion）》v0.3 三軌零重疊並行升級（3 倍大地圖＋外海迷霧＋原創音訊＋清晰字體與鎖窗游標）"
+    },
     {
       "timestamp": "2026-12-18T18:45:00+08:00",
       "actor": "qa",
