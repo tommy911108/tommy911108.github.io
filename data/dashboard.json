@@ -1,37 +1,37 @@
 {
   "schemaVersion": "1.0",
-  "syncedAt": "2026-12-16T08:03:59Z",
-  "updatedAt": "2026-12-16T16:10:00+08:00",
+  "syncedAt": "2026-12-18T10:07:07Z",
+  "updatedAt": "2026-12-18T18:10:00+08:00",
   "teamName": "Antigravity AI 開發團隊",
   "quota": {
     "source": "agy usage --json",
     "status": "ok",
     "configured": true,
-    "lastSyncedAt": "2026-12-16T08:03:59Z",
+    "lastSyncedAt": "2026-12-18T10:07:07Z",
     "models": [
       {
         "id": "gemini-weekly",
         "group": "Gemini Models",
         "name": "Weekly Limit Remaining",
         "window": "weekly",
-        "remainingPct": 10.8,
-        "resetAt": "2026-12-17T14:25:33Z"
+        "remainingPct": 92.8,
+        "resetAt": "2026-12-25T09:41:34Z"
       },
       {
         "id": "gemini-5h",
         "group": "Gemini Models",
         "name": "Five Hour Limit Remaining",
         "window": "5h",
-        "remainingPct": 65.3,
-        "resetAt": "2026-12-16T12:12:39Z"
+        "remainingPct": 77,
+        "resetAt": "2026-12-18T14:41:34Z"
       },
       {
         "id": "3p-weekly",
         "group": "Claude and GPT models",
         "name": "Weekly Limit Remaining",
         "window": "weekly",
-        "remainingPct": 0,
-        "resetAt": "2026-12-17T16:58:25Z"
+        "remainingPct": 100,
+        "resetAt": null
       },
       {
         "id": "3p-5h",
@@ -49,10 +49,10 @@
       "id": "tech-lead",
       "name": "Tech Lead / AI 開發顧問",
       "status": "ready",
-      "currentFocus": "完成 6 角色編制擴充與《金穗群島》v0.3 四切片全 3D＋原創音訊跨角色交付驗收",
+      "currentFocus": "立項 Steam 目標新專案《骰境王國（暫定）》並完成 Godot 4.8 Phase 1 原型交付與遊戲構思書整理",
       "upcomingTasks": [
-        "向使用者展示《金穗群島》v0.3 並收集 3D 手感與音訊回饋",
-        "確認啟動階段 3 Cloudflare Pages + Durable Objects 遠端即時多人連線"
+        "依使用者試玩《骰境王國》v0.1 回饋調整地形建築樹、奇幻勢力與戰鬥系統規劃",
+        "同步推進《金穗群島》階段 3 遠端多人連線排程"
       ],
       "skills": []
     },
@@ -60,10 +60,10 @@
       "id": "builder",
       "name": "程式工程師 / Builder",
       "status": "ready",
-      "currentFocus": "完成《金穗群島》v0.3 港灣實景大廳、1080p 流暢放大、Three.js 3D 賽璐璐群島與 3D 物理雙骰（20/20 TDD 全綠）",
+      "currentFocus": "完成《骰境王國》v0.1 Godot 4.8 原型（14×8 3D 六角大陸、3D 主城／進化建築與 1812 項 Headless TDD 全綠）",
       "upcomingTasks": [
-        "階段 3：串接 Cloudflare Pages + Workers Durable Objects WebSocket 房間與斷線重連",
-        "依使用者試玩回饋調校 3D 互動與 AI 策略"
+        "Phase 2：實作奇幻兵團（王國／精靈／哥布林）、移動戰鬥與 AI 對手回合",
+        "依試玩回饋擴充建築數值、事件系統與 Steamworks 介面預留"
       ],
       "skills": [
         "test-driven-development",
@@ -73,32 +73,40 @@
         "threejs-materials-lighting",
         "threejs-interaction",
         "camera-systems",
-        "game-feel"
+        "game-feel",
+        "godot-nodes-scenes",
+        "godot-gdscript",
+        "godot-3d-essentials",
+        "godot-ui-control",
+        "godot-gdscript-headless-testing"
       ]
     },
     {
       "id": "qa",
       "name": "獨立檢查者 / QA",
       "status": "ready",
-      "currentFocus": "完成《金穗群島》v0.3 全四切片（A–D）審查與上線前終審 PASS（20/20 測試＋三解析度 WebGL 實機與雙降級驗收）",
+      "currentFocus": "完成《骰境王國》v0.1 Godot 4.8 Headless 全檢（1812 項測試＋35 檔資源零錯）與 1600×900 實機 3D 渲染終審 PASS",
       "upcomingTasks": [
-        "於階段 3 遠端連線階段驗證防作弊視角隔離、併發操作與斷線重連復原",
-        "持續守護全專案安全脫敏、零純白與零 Console 錯誤紅線"
+        "持續以 Headless 測試＋實機視窗截圖把關《骰境王國》Phase 2 單位戰鬥與 AI 回合",
+        "守護全專案安全脫敏、無豆腐字與零 Script Error 紅線"
       ],
       "skills": [
         "verification-before-completion",
         "systematic-debugging",
-        "web-design-guidelines"
+        "web-design-guidelines",
+        "godot-gdscript-headless-testing",
+        "godot-gdscript",
+        "godot-nodes-scenes"
       ]
     },
     {
       "id": "designer",
       "name": "美術設計 / UI/UX",
       "status": "ready",
-      "currentFocus": "完成《金穗群島》v0.3 港灣大廳與 1080p 放大規格及全站 unslop 9-Pass 三解析度實機視覺終審",
+      "currentFocus": "完成《骰境王國》v0.1 賽璐璐 3D 大陸色彩調校、修復 Label3D 抗鋸齒字體黑框並打磨暖羊皮紙繁中 HUD",
       "upcomingTasks": [
-        "階段 3 線上大廳房間碼、等待席位與連線狀態視覺設計",
-        "依使用者試玩回饋持續精修 3D 桌遊視覺質感"
+        "設計王國騎士、精靈弓手與哥布林兵團 3D Q 版棋子造型與戰鬥提示特效",
+        "依試玩回饋持續優化六角地景立體細節與字級可讀性"
       ],
       "skills": [
         "frontend-design",
@@ -106,7 +114,9 @@
         "web-design-guidelines",
         "threejs-materials-lighting",
         "camera-systems",
-        "game-feel"
+        "game-feel",
+        "godot-ui-control",
+        "godot-3d-essentials"
       ]
     },
     {
@@ -140,6 +150,57 @@
     }
   ],
   "projects": [
+    {
+      "id": "dice-dominion",
+      "name": "骰境王國（暫定｜Godot 4 奇幻骰子策略）",
+      "version": "v0.1",
+      "repo": "local/dice-dominion",
+      "url": "",
+      "status": "in_progress",
+      "progress": 20,
+      "envTier": "godot-4-portable",
+      "summary": "以可攜式 Godot 4.8 打造的 Steam 目標自有 IP 3D 中世紀奇幻六角策略遊戲：開局全空地起步，蓋出建築才取得低機率骰號，透過升級逐步收斂至 6/8 黃金高機率，融入人類王國、精靈與哥布林奇幻世界觀。",
+      "techStack": [
+        "Godot 4.8-stable + GDScript（gl_compatibility 賽璐璐 3D）",
+        "純邏輯模擬核心 scripts/core/（零場景相依，預留 AI 與 Steam 多人）",
+        "Headless 自動化測試（1812 項通過）＋ 1600×900 實機渲染截圖驗收"
+      ],
+      "nextUp": "Phase 1（v0.1 可玩骨架、3D 六角大陸與主城建築＋遊戲構思書）已交付，待使用者試玩與拍板命名／方向後推進 Phase 2 兵團與 AI 對手",
+      "milestones": [
+        {
+          "title": "建置可攜 Godot 4.8 環境、安裝 5 項技能與遊戲構思書",
+          "done": true
+        },
+        {
+          "title": "Phase 1：14×8 六角大陸核心規則 TDD 與 3D 主城／建築建模",
+          "done": true
+        },
+        {
+          "title": "Phase 1：繁中羊皮紙 HUD、啟動捷徑與實機渲染視覺打磨（v0.1）",
+          "done": true
+        },
+        {
+          "title": "Phase 2：奇幻兵團（王國／精靈／哥布林）、戰鬥與 AI 對手",
+          "done": false
+        },
+        {
+          "title": "Phase 3：Steamworks 多人連線、原創音訊與 Steam 商店頁準備",
+          "done": false
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-18",
+          "version": "v0.1",
+          "title": "《骰境王國（暫定）》Godot 4.8 Phase 1 可玩原型與遊戲構思書交付",
+          "items": [
+            "建置零系統污染之可攜式 Godot 4.8-stable（gl_compatibility）與 5 項高星 Godot 4 技能（ADR-011）",
+            "完成 14×8（112 格）左右寬長型 3D 賽璐璐六角大陸、五種生態地形、三座 3D 陣營主城（王國／精靈／哥布林）與 Lv.1→Lv.3 進化建築及骰號機率收斂系統（1812 項 Headless TDD 全綠）",
+            "完成繁體中文暖羊皮紙 HUD、一鍵啟動捷徑，並通過 Designer 修復 Label3D 黑框及水域調校與 QA 1600×900 實機終審 PASS"
+          ]
+        }
+      ]
+    },
     {
       "id": "golden-sheaf-isles",
       "name": "金穗群島（網頁版卡坦島）",
@@ -336,6 +397,26 @@
     }
   ],
   "recentActivity": [
+    {
+      "timestamp": "2026-12-18T18:10:00+08:00",
+      "actor": "qa",
+      "summary": "《骰境王國》v0.1 終審 PASS：Godot 4.8 Headless 1812 項測試、35 檔資源靜態檢查與 1600×900 實機 3D 渲染截圖全數通過"
+    },
+    {
+      "timestamp": "2026-12-18T18:05:00+08:00",
+      "actor": "designer",
+      "summary": "完成《骰境王國》v0.1 實機視覺打磨：修復 Godot 4.8 Label3D 字體抗鋸齒黑框與機率點遮擋，調優水域與五地形賽璐璐對比"
+    },
+    {
+      "timestamp": "2026-12-18T18:00:00+08:00",
+      "actor": "builder",
+      "summary": "完成《骰境王國》v0.1 Godot 4.8 原型（14×8 3D 六角大陸、主城建模、升級骰號收斂曲線、繁中羊皮紙 HUD 與啟動捷徑）"
+    },
+    {
+      "timestamp": "2026-12-18T17:50:00+08:00",
+      "actor": "tech-lead",
+      "summary": "正式立項《骰境王國（暫定）》並建置可攜 Godot 4.8 與 5 項技能（ADR-011），同步整理構思設計書上架至 /reports/"
+    },
     {
       "timestamp": "2026-12-16T16:10:00+08:00",
       "actor": "tech-lead",

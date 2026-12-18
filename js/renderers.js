@@ -23,6 +23,7 @@ const ENV_TIER_MAP = Object.assign(Object.create(null), {
   "tier-2-python": "Tier 2 Python 隔離",
   "tier-2-conda": "Tier 2 Conda 隔離",
   "tier-3-docker": "Tier 3 容器隔離",
+  "godot-4-portable": "Godot 4 可攜隔離",
 });
 
 const REPORT_STATUS_MAP = Object.assign(Object.create(null), {
