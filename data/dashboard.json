@@ -1,20 +1,20 @@
 {
   "schemaVersion": "1.0",
-  "syncedAt": "2027-01-01T07:54:37Z",
-  "updatedAt": "2027-01-01T15:56:00+08:00",
+  "syncedAt": "2027-01-01T09:26:57Z",
+  "updatedAt": "2027-01-01T17:28:00+08:00",
   "teamName": "Antigravity AI 開發團隊",
   "quota": {
     "source": "agy usage --json",
     "status": "ok",
     "configured": true,
-    "lastSyncedAt": "2027-01-01T07:54:37Z",
+    "lastSyncedAt": "2027-01-01T09:26:57Z",
     "models": [
       {
         "id": "gemini-weekly",
         "group": "Gemini Models",
         "name": "Weekly Limit Remaining",
         "window": "weekly",
-        "remainingPct": 48.6,
+        "remainingPct": 42,
         "resetAt": "2027-01-02T15:48:43Z"
       },
       {
@@ -22,7 +22,7 @@
         "group": "Gemini Models",
         "name": "Five Hour Limit Remaining",
         "window": "5h",
-        "remainingPct": 54,
+        "remainingPct": 25.6,
         "resetAt": "2027-01-01T12:30:24Z"
       },
       {
@@ -49,7 +49,7 @@
       "id": "tech-lead",
       "name": "Tech Lead / AI 開發顧問",
       "status": "ready",
-      "currentFocus": "完成《骰境王國（Dice Dominion）》v2.0 雙軌交付（夜幕征戰第一步：夜間卡骰雙隱、騎士領主英雄 NightHero3D 操控與衝刺、幀率無關第三人稱跟隨鏡頭與 GLES3 建築半透明穿透，QA 終審 PASS）",
+      "currentFocus": "完成《骰境王國（Dice Dominion）》v2.1 雙軌交付（英雄步伐調降 3.1/4.5、3D 立體戰爭迷霧防洩密與英雄動態驅散、頂部 45s 夜幕倒數自動破曉，QA 終審 PASS）",
       "upcomingTasks": [
         "依使用者體驗 v1.0 全 6 地皮建築養成與臨海港口後，推進夜晚單英雄操控進攻城鎮與 AI 對手",
         "同步推進《金穗群島》階段 3 遠端多人連線排程"
@@ -60,7 +60,7 @@
       "id": "builder",
       "name": "程式工程師 / Builder",
       "status": "ready",
-      "currentFocus": "完成《骰境王國（Dice Dominion）》v2.0 Track A 與三倉庫收尾：HexGrid.world_to_axial、CameraRig 第三人稱指數阻尼跟隨與前瞻、HexTile3D GLES3 按格半透明零汙染共用材質、夜間卡骰雙隱與三庫同步發佈",
+      "currentFocus": "完成《骰境王國（Dice Dominion）》v2.1 Track A 與三倉庫收尾：戰爭迷霧探索狀態、3D FogShroud 無縫雲霧罩與零材質汙染驅散、頂部 45s NightTimerBar 自動破曉、未探索遮蔽與三庫同步發佈",
       "upcomingTasks": [
         "Phase 2：實作白天發展（每擲骰 3 次入夜）建築資源循環與夜晚單英雄操控進攻城鎮系統",
         "依試玩回饋擴充對手 AI 與 Steamworks 介面預留"
@@ -85,7 +85,7 @@
       "id": "qa",
       "name": "獨立檢查者 / QA",
       "status": "ready",
-      "currentFocus": "完成《骰境王國（Dice Dominion）》v2.0 雙軌整合獨立終審 PASS：6 支正式測試 37205 項＋對抗探針 393 項（30/144 FPS 跟隨一致性、3520 次座標往復 0 誤差、建築半透明 shared_polluted=0、夜間雙隱三解析度全過）、124 檔零錯、38/38 腳本與 32 張實機圖全過",
+      "currentFocus": "完成《骰境王國（Dice Dominion）》v2.1 雙軌整合獨立終審 PASS：6 支正式測試 38023 項＋對抗探針 124 項（英雄 3.1/4.5 調速、3D 迷霧零洩密零破洞、shared_polluted=0、45s 倒數自動破曉三解析度全過）、124 檔零錯、38/38 腳本與 35 張實機圖全過",
       "upcomingTasks": [
         "持續以 Headless 測試＋實機視窗截圖把關《骰境王國（Dice Dominion）》Phase 2 日夜循環與單英雄攻城",
         "守護全專案安全脫敏、無豆腐字與零 Script Error 紅線"
@@ -103,7 +103,7 @@
       "id": "designer",
       "name": "美術設計 / UI/UX",
       "status": "ready",
-      "currentFocus": "完成《骰境王國（Dice Dominion）》v2.0 Track B：中世紀騎士領主 NightHero3D（高 1.2691、無影暖提燈、飄揚披風與衝刺微塵）、BuildingCardHand 夜間隱藏與 32 張 1600×900 GPU 實機圖精修",
+      "currentFocus": "完成《骰境王國（Dice Dominion）》v2.1 Track B：NightHero3D 步伐調降（3.1/4.5）與跨格驅散連動、DIFFUSE_BURLEY 低眩光暖羊皮／月藍迷霧共用材質、NightTimerBar 三組主題樣式與 35 張 1600×900 GPU 實機圖精修",
       "upcomingTasks": [
         "設計日夜轉換光影氛圍（白晝暖陽 → 夜晚星月火把）與單英雄攻城 3D 角色模型與特效",
         "依試玩回饋持續優化六角地景與互動介面細節"
@@ -153,21 +153,21 @@
     {
       "id": "dice-dominion",
       "name": "骰境王國（Dice Dominion）",
-      "version": "v2.0",
+      "version": "v2.1",
       "repo": "local/dice-dominion",
       "url": "",
       "status": "in_progress",
       "progress": 99,
       "envTier": "godot-4-portable",
-      "summary": "以可攜式 Godot 4.8 打造的 Steam 目標自有 IP 3D 中世紀奇幻六角策略遊戲：白晝於低飽和霧面做舊 32×22 有機大陸透過 3D 物理雙骰、酒館深木 7 資源頂列與 8 張異色精裝「王國卡牌」（青灰探索卡＋6 張米棕資源建築卡＋鍛鐵緋紅三階木→石箭塔卡，支援拖曳 3D 地圖建造／擴張與右鍵收合）建設 33 座自然化建築；入夜經西→東暮光浪潮徹底隱藏卡骰，生成比建築更高大之中世紀騎士領主英雄（NightHero3D），以幀率無關第三人稱跟隨視角（WASD＋Shift 衝刺、QE/右鍵環繞、海岸滑牆）搭配 GLES3 按格獨立建築半透明穿透漫遊大陸。",
+      "summary": "以可攜式 Godot 4.8 打造的 Steam 目標自有 IP 3D 中世紀奇幻六角策略遊戲：開局主城周圍 2 格視野外覆蓋低眩光立體 3D 戰爭迷霧（白晝暖羊皮雲海 ↔ 月夜藍靛雲海、嚴格隱藏未探索結構與骰標不洩密）；白晝透過 3D 物理雙骰、酒館深木 7 資源頂列與 8 張三色系王國卡牌建設 33 座自然化建築並圈地揭露視野；入夜經西→東暮光浪潮隱藏卡骰、亮起頂部 45 秒夜幕倒數跑條（<10s 暖赤陶警示並於歸零自動破曉），操控沉穩步伐之中世紀騎士領主英雄（NightHero3D）以第三人稱跟隨視角與 GLES3 建築半透明穿透漫遊驅散迷霧。",
       "techStack": [
         "Godot 4.8-stable + GDScript（gl_compatibility 全場低飽和霧面做舊暖晝／月夜 3D＋7 支 GLES3 著色器＋暮光波前與夜間動態生態）",
-        "v2.0 夜幕征戰第一步（英雄操控、第三人稱鏡頭與建築半透明）：進夜徹底隱藏左下扇形卡牌與右下 3D 骰子（破曉復原）並顯示底部中央非阻擋 NightHeroHint；新增中世紀騎士領主 NightHero3D（高 1.2691、HeroGroundRing、暖琥珀無影提燈 HeroLanternLight、視角相對 WASD＋Shift 衝刺 4.6/6.6、X/Z 海岸滑牆、雙段飄揚披風與衝刺微塵）；CameraRig 新增 HERO_FOLLOW 模式（process_priority=10 晚於英雄 0、幀率無關指數阻尼 30 vs 144 FPS 位移 4.382 vs 4.328／落後 0.485 vs 0.426、速度前瞻 Look-Ahead、QE/RMB 環繞旋轉、滾輪 6.5..16.5）；HexTile3D 實作 GLES3 按格獨立複製半透明（TRANSPARENCY_ALPHA alpha=0.34＋DEPTH_DRAW_OPAQUE_ONLY、shared_polluted=0、離開與破曉復原）與 HexGrid.world_to_axial（704 格 × 5 點 = 3,520 次零誤差）",
-        "v1.0–v1.3 白晝完整建設循環：8 張三色系王國卡牌（青灰探索／6 張米棕資源建築／鍛鐵緋紅三階木→石箭塔）、右鍵任意處收合、頂列 0px 位移資源槽亮邊、3D 翠綠／暖金預覽環與全 7 家族 33 模型自然化且純地格種子鎖定升級朝向",
-        "3D 物理雙骰＋3D 六角純木做舊裂紋取消盤＋歸位後圖示浮現與 4 總線 22 支 44.1kHz 原創中世紀 WAV＋內建測試者模式（除人口外資源 ∞、自選骰點、指定等級）",
-        "全套 6 支正式測試 37205 項＋QA 獨立對抗探針 393 項全綠（11689 核心＋8982 模型/浮標＋120 物理雙骰＋16038 UI＋115 鏡頭＋261 日夜、124 檔 0 錯誤警告、38/38 腳本無損）＋ 32 張 1600×900 GPU 實機圖驗收"
+        "v2.1 英雄緩速、3D 戰爭迷霧與 45s 夜幕自動破曉：NightHero3D 調降步伐（4.6/6.6 → 3.1/4.5）與步態頻率、CameraRig HERO_LOOK_AHEAD_MAX 調至 0.85；GameState 開局主城 r<=2（19 格）視野、圈地 r<=1、英雄踏格動態揭露 r<=2；HexTile3D FogShroud（尖頂 6 邊蓋板對齊＋2 團扁球雲朵，白晝 DIFFUSE_BURLEY 低眩光暖羊皮霧海 ↔ 月夜藍靛霧海，未探索隱藏 _structure_root/_props_root/DiceToken、TileInfoPanel 顯示「未知迷霧／尚未探索」零洩密，0.45s 平滑淡出且共用霧材 shared_polluted=0，TesterPanel 新增「迷霧：開/關」）；頂部置中 NightTimerBar（312×34、0:45 銀藍 → <10s 赤陶警示 → 0:00 自動破曉轉 Day+1、三解析度零重疊全 MOUSE_FILTER_IGNORE）",
+        "v2.0 夜幕英雄與建築半透明基礎：夜間卡骰雙隱、騎士領主 NightHero3D（高 1.2691、HeroGroundRing、暖琥珀無影提燈、海岸滑牆）、CameraRig HERO_FOLLOW 指數阻尼跟隨、HexTile3D GLES3 按格獨立半透明（alpha=0.34、shared_polluted=0）與 HexGrid.world_to_axial（3,520 次零誤差）",
+        "v1.0–v1.3 白晝完整建設循環：8 張三色系王國卡牌（青灰探索／6 張米棕資源建築／鍛鐵緋紅三階木→石箭塔）、右鍵任意處收合、頂列 0px 位移資源槽亮邊、3D 物理雙骰＋六角純木取消盤、4 總線 22 支原創中世紀 WAV 與測試者模式",
+        "全套 6 支正式測試 38023 項＋QA 獨立對抗探針 124 項全綠（12420 核心＋8982 模型/浮標＋120 物理雙骰＋16089 UI＋116 鏡頭＋296 日夜、124 檔 0 錯誤警告、38/38 腳本無損）＋ 35 張 1600×900 GPU 實機圖驗收"
       ],
-      "nextUp": "v2.0 夜幕英雄操控、幀率無關第三人稱跟隨鏡頭、夜間卡骰雙隱與 GLES3 建築半透明穿透已通過 QA 終審交付；後續推進英雄近戰攻擊／建築攻防、箭塔夜間實戰射擊與對手 AI",
+      "nextUp": "v2.1 緩速夜幕英雄、3D 戰爭迷霧動態探索與 45s 夜幕自動破曉已通過 QA 終審交付；後續推進英雄近戰攻擊／建築攻防、箭塔夜間實戰射擊、對手 AI 與可選 NightLife3D 迷霧微光過濾",
       "milestones": [
         {
           "title": "建置可攜 Godot 4.8 環境、安裝 5 項技能與遊戲構思書",
@@ -218,7 +218,7 @@
           "done": true
         },
         {
-          "title": "Phase 2.5：夜幕征戰第一步 — 夜間卡骰雙隱、騎士英雄操控、第三人稱跟隨鏡頭與建築半透明（v2.0）",
+          "title": "Phase 2.5：夜幕征戰第一步 — 英雄操控、第三人稱跟隨、建築半透明、3D 戰爭迷霧與 45s 夜幕自動破曉（v2.0–v2.1）",
           "done": true
         },
         {
@@ -446,6 +446,17 @@
             "流暢第三人稱跟隨鏡頭 CameraRig HERO_FOLLOW：process_priority=10 嚴格晚於英雄（0）消除 1 幀抖動，採用幀率無關指數阻尼（30 vs 144 FPS 實測 1 秒行走位移 4.382 vs 4.328、跟隨落後 0.485 vs 0.426）疊加平緩速度前瞻 Look-Ahead（上限 1.15u），支援 QE／右鍵／中鍵環繞旋轉與滾輪縮放（6.5..16.5），破曉與重開局精準還原白天策略位姿",
             "GLES3 gl_compatibility 建築半透明穿透與全圖軸向反算：HexGrid.world_to_axial 通過全圖 704 格 × 5 點 = 3,520 次零誤差往復驗證；英雄踩上建築／主城格或走到 2 格內鏡頭視線走廊後方時，HexTile3D 僅對該格不透明 StandardMaterial3D 建立獨立暫存複製材質（TRANSPARENCY_ALPHA alpha=0.34＋DEPTH_DRAW_OPAQUE_ONLY、關閉實心影，跳過夜燈光暈），MaterialFactory 共用材質 shared_polluted=0，離開與破曉立即還原；通過 6 支正式測試 37205 項＋獨立對抗探針 393 項、124 檔零錯誤警告、38/38 腳本無損與 32 張 1600×900 GPU 實機圖終審 PASS"
           ]
+        },
+        {
+          "date": "2027-01-01",
+          "version": "v2.1",
+          "title": "沉穩英雄步伐調速、無縫 3D 戰爭迷霧動態驅散與 45 秒夜幕倒數自動破曉",
+          "items": [
+            "調降夜幕騎士領主步伐與同步步態前瞻：NightHero3D 將 BASE_SPEED 由 4.6 調降為 3.1、SPRINT_SPEED 由 6.6 調降為 4.5（加速／減速 14.5/13.5 保持靈敏啟停、步態頻率約 0.78×），CameraRig.HERO_LOOK_AHEAD_MAX 由 1.15 微調至 0.85，操控更具中世紀鎧甲騎士份量感",
+            "建立 GLES3 安全 3D 戰爭迷霧與動態探索驅散：GameState 開局初始化各領主主城周圍 r<=2（19 格）視野，圈地揭露 r<=1 並回傳 revealed_keys，夜幕英雄跨格即時驅散 r<=2 新迷霧（同格零重複觸發）；HexTile3D 以共用網格建置對齊尖頂六角之 FogHexCap（rotation.y=0.0 零 30° 破洞）＋2 團立體雲朵 FogCloud_0/1，採 DIFFUSE_BURLEY 低眩光暖羊皮霧海（白晝）↔ 藍靛霧海（月夜）；未探索格嚴格隱藏 _structure_root／_props_root／DiceToken，且 TileInfoPanel 顯示「未知迷霧／尚未探索」零洩密；揭露時僅複製本格臨時材質於 0.45s 平滑緩升微縮淡出並歸還共用霧材（shared_polluted=0），TesterPanel 新增「迷霧：開/關」切換鈕",
+            "新增頂部置中 45 秒夜幕倒數跑條與自動破曉：HudController 建立 312×34 NightTimerBar（offset_top 70..104、PhaseBanner 下移至 112..196，三解析度與 TopBar／TesterPanel／TileInfoPanel／PhaseBanner 零重疊且全子樹 MOUSE_FILTER_IGNORE），初始顯示銀藍 0:45、低於 10 秒切換暖赤陶警示態（#C96A52），Main 倒數歸零即自動觸發破曉轉入 Day+1（英雄退場、鏡頭回 STRATEGY、卡骰恢復、倒數條隱藏且零重複跳日）",
+            "通過 6 支正式測試 38023 項＋獨立對抗探針 124 項、124 檔零錯誤警告、38/38 腳本無損與 35 張 1600×900 GPU 實機圖（含白晝暖霧綠洲、月夜倒數條與英雄驅散緊急態）QA 終審 PASS（留存後續可選優化：NightLife3D 未探索區野生環境微光過濾）"
+          ]
         }
       ]
     },
@@ -645,6 +656,21 @@
     }
   ],
   "recentActivity": [
+    {
+      "timestamp": "2027-01-01T17:28:00+08:00",
+      "actor": "builder",
+      "summary": "完成《骰境王國（Dice Dominion）》v2.1 雙軌收尾同步、三倉庫提交與線上儀表板發佈（沉穩英雄調速、無縫 3D 戰爭迷霧與動態驅散、45s 夜幕自動破曉倒數條與 38023 項全綠）"
+    },
+    {
+      "timestamp": "2027-01-01T17:25:00+08:00",
+      "actor": "qa",
+      "summary": "《骰境王國（Dice Dominion）》v2.1 雙軌獨立終審 PASS：6 支正式測試 38023 項＋獨立對抗探針 124 項（英雄 3.1/4.5 調速、3D 迷霧零洩密零破洞、shared_polluted=0、45s 自動破曉三解析度全過）、124 檔零錯、38/38 腳本與 35 張 1600×900 實機圖全過"
+    },
+    {
+      "timestamp": "2027-01-01T17:20:00+08:00",
+      "actor": "designer",
+      "summary": "完成《骰境王國（Dice Dominion）》v2.1 英雄調速（3.1/4.5）與跨格驅散連動、DIFFUSE_BURLEY 低眩光暖羊皮／藍靛迷霧材質、NightTimerBar 三組樣式與 35 圖實機雙修驗收"
+    },
     {
       "timestamp": "2027-01-01T15:56:00+08:00",
       "actor": "builder",
