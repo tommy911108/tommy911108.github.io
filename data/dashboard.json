@@ -1,20 +1,20 @@
 {
   "schemaVersion": "1.0",
-  "syncedAt": "2027-01-02T07:22:31Z",
-  "updatedAt": "2027-01-02T15:23:00+08:00",
+  "syncedAt": "2027-01-02T08:02:42Z",
+  "updatedAt": "2027-01-02T16:03:00+08:00",
   "teamName": "Antigravity AI 開發團隊",
   "quota": {
     "source": "agy usage --json",
     "status": "ok",
     "configured": true,
-    "lastSyncedAt": "2027-01-02T07:22:31Z",
+    "lastSyncedAt": "2027-01-02T08:02:42Z",
     "models": [
       {
         "id": "gemini-weekly",
         "group": "Gemini Models",
         "name": "Weekly Limit Remaining",
         "window": "weekly",
-        "remainingPct": 79.2,
+        "remainingPct": 73.4,
         "resetAt": "2027-01-02T15:48:43Z"
       },
       {
@@ -22,7 +22,7 @@
         "group": "Gemini Models",
         "name": "Five Hour Limit Remaining",
         "window": "5h",
-        "remainingPct": 32.3,
+        "remainingPct": 5.7,
         "resetAt": "2027-01-02T11:20:05Z"
       },
       {
@@ -49,7 +49,7 @@
       "id": "tech-lead",
       "name": "Tech Lead / AI 開發顧問",
       "status": "ready",
-      "currentFocus": "完成《骰境王國（Dice Dominion）》v2.4 雙軌交付（開局大陸縮至城主運鏡、Shift 5 秒冷卻位移衝刺、左鍵兩段揮砍劍氣弧、HP/MP 數值與精簡 LoL 底部技能列，QA 終審 PASS）",
+      "currentFocus": "完成《骰境王國（Dice Dominion）》v2.5 三軌交付（可擴充英雄技能音效架構＋原創揮砍／衝刺 WAV、左右拓寬 468×104 高清晰 LoL 底部技能血藍列與冷卻零重疊精修，QA 終審 PASS）",
       "upcomingTasks": [
         "依使用者體驗 v1.0 全 6 地皮建築養成與臨海港口後，推進夜晚單英雄操控進攻城鎮與 AI 對手",
         "同步推進《金穗群島》階段 3 遠端多人連線排程"
@@ -60,7 +60,7 @@
       "id": "builder",
       "name": "程式工程師 / Builder",
       "status": "ready",
-      "currentFocus": "完成《骰境王國（Dice Dominion）》v2.4 Track A 與三倉庫收尾：開局大陸縮至城主運鏡（52→0.45s 停→2.15s 縮至 12.5＋玩家打斷）、Shift 5s 冷卻位移衝刺、左鍵兩段揮砍劍氣弧、HP/MP 與 NightHeroHud 串接及三庫同步發佈",
+      "currentFocus": "完成《骰境王國（Dice Dominion）》v2.5 Track A 與三倉庫收尾：AudioManager 可擴充 SKILL_SFX_MAP／play_skill_sfx()（40ms 防洗頻＋音高微變）、NightHero3D 揮砍／衝刺嚴格防誤播串接、NightHeroHint 淨距上移與三庫同步發佈",
       "upcomingTasks": [
         "Phase 2：實作白天發展（每擲骰 3 次入夜）建築資源循環與夜晚單英雄操控進攻城鎮系統",
         "依試玩回饋擴充對手 AI 與 Steamworks 介面預留"
@@ -85,7 +85,7 @@
       "id": "qa",
       "name": "獨立檢查者 / QA",
       "status": "ready",
-      "currentFocus": "完成《骰境王國（Dice Dominion）》v2.4 雙軌整合獨立終審 PASS：6 支正式測試 38207 項＋對抗探針 126 項（開局縮放 5 路打斷、Shift 5s 衝刺滑牆驅霧、左鍵連段零汙染、三解析度 348×86 HUD 零重疊）、131 檔零錯零警、41/41 腳本與 40 張 1600×900 實機圖全過",
+      "currentFocus": "完成《骰境王國（Dice Dominion）》v2.5 三軌整合獨立終審 PASS：6 支正式測試 38223 項＋對抗探針 81 項（2 支原創 WAV DSP 零削波核驗、技能音效防誤播 4/4、96×96 圖資零純白、三解析度 468×104 HUD 與冷卻零重疊）、133 檔零錯零警、41/41 腳本與 40 張實機圖全過",
       "upcomingTasks": [
         "持續以 Headless 測試＋實機視窗截圖把關《骰境王國（Dice Dominion）》Phase 2 日夜循環與單英雄攻城",
         "守護全專案安全脫敏、無豆腐字與零 Script Error 紅線"
@@ -103,7 +103,7 @@
       "id": "designer",
       "name": "美術設計 / UI/UX",
       "status": "ready",
-      "currentFocus": "完成《骰境王國（Dice Dominion）》v2.4 Track B：純程式反鋸齒 128×128 圓形騎士頭像與 3 組 64×64 技能圖示（HeroHudArt）、精簡 LoL 風格 348×86 底部英雄狀態技能列（NightHeroHud）與 40 張實機圖首拍終驗",
+      "currentFocus": "完成《骰境王國（Dice Dominion）》v2.5 Track B：96×96 高對比技能圖示與銳利圓頭像（HeroHudArt）、左右拓寬 468×104 雙層古金框 LoL 底部技能列（冷卻自動隱藏魔耗標配 18px 倒數零重疊）與 40 張實機圖 2× 放大終驗",
       "upcomingTasks": [
         "設計日夜轉換光影氛圍（白晝暖陽 → 夜晚星月火把）與單英雄攻城 3D 角色模型與特效",
         "依試玩回饋持續優化六角地景與互動介面細節"
@@ -138,7 +138,7 @@
       "id": "sound-designer",
       "name": "音效配樂師 / Sound Designer",
       "status": "ready",
-      "currentFocus": "完成《骰境王國（Dice Dominion）》v0.7 Track C：原創 44.1kHz 立體聲古銅暮鐘入夜（1.15s）與晨號豎琴破曉（0.95s）轉場音效（全 13 支 WAV 零削波、原 11 支 SHA-256 逐位元不變）與 AudioManager 120ms 防連觸註冊",
+      "currentFocus": "完成《骰境王國（Dice Dominion）》v2.5 Track S：物理建模原創 44.1kHz 16-bit 立體聲戰鬥技能 WAV（sfx_skill_slash.wav 0.290s / -2.85 dBFS、sfx_skill_dash.wav 0.320s / -4.73 dBFS，全 24 支 WAV 零削波零爆音）與 Godot 解碼驗證",
       "upcomingTasks": [
         "為《骰境王國（Dice Dominion）》Phase 2 日夜切換轉場配樂、單英雄攻城戰鬥與建築升級擴充音效",
         "視需要推進《金穗群島》階段 3 多人連線房間通知音效設計"
@@ -153,22 +153,22 @@
     {
       "id": "dice-dominion",
       "name": "骰境王國（Dice Dominion）",
-      "version": "v2.4",
+      "version": "v2.5",
       "repo": "local/dice-dominion",
       "url": "",
       "status": "in_progress",
       "progress": 99,
       "envTier": "godot-4-portable",
-      "summary": "以可攜式 Godot 4.8 打造的 Steam 目標自有 IP 3D 中世紀奇幻六角策略遊戲：開局由翻湧晨霧的整片大陸總覽平滑緩縮至玩家主城視角（玩家隨時可打斷接手）；主城周圍 2 格視野外覆蓋《風暴之城》風格 5 層視差體積流動戰爭迷霧；白晝透過 3D 物理雙骰、酒館深木 7 資源頂列與 8 張三色系王國卡牌建設 33 座自然化建築並圈地擴張；入夜以 S-curve 電影運鏡俯衝至騎士領主（NightHero3D）喚起舉劍，啟動 20 秒夜幕探索並搭配精簡版《英雄聯盟》風格底部圓頭像技能血藍列（HP 200／MP 100），支援 Shift 5 秒冷卻位移衝刺（耗魔 12、沿海滑牆驅霧與銀金風帶）及左鍵正反手兩段揮砍新月劍氣弧；破曉時先凝視英雄橫劍致敬化光歸位，再拉遠回翌日白晝策略視角。",
+      "summary": "以可攜式 Godot 4.8 打造的 Steam 目標自有 IP 3D 中世紀奇幻六角策略遊戲：開局由翻湧晨霧的大陸總覽平滑緩縮至玩家主城視角（玩家隨時可打斷接手）；主城周圍 2 格視野外覆蓋《風暴之城》風格 5 層視差體積流動戰爭迷霧；白晝透過 3D 物理雙骰、酒館深木 7 資源頂列與 8 張三色系王國卡牌建設 33 座自然化建築並圈地擴張；入夜以 S-curve 電影運鏡俯衝至騎士領主（NightHero3D）喚起舉劍，啟動 20 秒夜幕探索並搭配左右拓寬 468×104 高清晰版《英雄聯盟》風格底部圓頭像技能血藍列（96×96 圖示、HP 200／MP 100），支援 Shift 5 秒冷卻位移衝刺與左鍵兩段揮砍新月劍氣弧（皆配原創物理建模立體聲戰鬥技能 WAV 與可擴充技能音效架構）；破曉時凝視英雄橫劍致敬化光歸位後拉遠回翌日白晝策略視角。",
       "techStack": [
         "Godot 4.8-stable + GDScript（gl_compatibility 全場低飽和霧面做舊暖晝／月夜 3D＋8 支 GLES3 著色器＋暮光波前與夜間動態生態）",
-        "v2.4 開局大陸縮至城主運鏡、英雄衝刺普攻與精簡 LoL 底部技能列：CameraRig.play_intro_zoom_to_citadel（zoom 52.0 停 0.45s → smootherstep 2.15s 弧線縮至主城 12.5，遇 WASD／拖曳／滾輪／預設視角立即取消）；NightHero3D 新增 Shift 5.0s 冷卻位移衝刺（位移 3.2、耗魔 12、沿海滑牆驅霧、28° 前傾＋銀金風帶 HeroDashTrail）、左鍵兩段連段揮砍（0.55s CD＋GLES3 新月劍氣弧 HeroSlashArc）及 HP 200 (2/s) / MP 100 (6/s) 預留多英雄架構；新建 HeroHudArt（128×128 圓形騎士頭像＋3 組 64×64 技能圖示，零純白）與 NightHeroHud（348×86 圓頭像等級徽＋4 格緊湊技能列＋翡翠血條／鈷藍魔力條，三解析度零重疊）",
-        "v2.3 電影式入夜／破曉運鏡與英雄喚起歸位特效：CameraRig smootherstep 電影運鏡（入夜 1.45s／破曉 1.20s＋弧線抬升 0.75）、NightHero3D 喚起舉劍（1.30s：雙符文環＋柔邊加色光柱＋6 顆螺旋光塵）與破曉橫劍致敬歸位（1.05s）、main.gd NightTransitionPhase 四態過渡狀態機（入夜定格 0:20 不扣秒、破曉防連點鎖定 BtnEndNight）",
-        "v2.2《風暴之城》5 層視差體積迷霧與 20 秒夜幕：2-Pass 域扭曲 4 八度 fBM 著色器 fog_of_war.gdshader 與 FogOfWar3D 5 層視差平面（128×96 R8 柔和遮罩、0.65s 消散、靜止零 CPU、白晝底層 0.995 封實）；NightLife3D 全 6 類 233 處微光依探索過濾（nl_unexp_vis=0）；20s 夜幕倒數（<6s 暖赤陶警示 → 0:00 自動破曉）",
-        "v1.0–v2.1 白晝建設循環與夜幕基礎架構：8 張三色系王國卡牌（青灰探索／6 張米棕資源建築／鍛鐵緋紅三階箭塔）、3D 物理雙骰＋六角純木取消盤、4 總線 22 支原創中世紀 WAV、GLES3 按格獨立建築半透明（alpha=0.34、shared_polluted=0）與測試者模式（含迷霧開關）",
-        "全套 6 支正式測試 38207 項＋QA 獨立對抗探針 126 項全綠（12420 核心＋8982 模型/浮標＋120 物理雙骰＋16149 UI＋153 鏡頭＋383 日夜、131 檔 0 錯誤警告、41/41 腳本無損）＋ 40 張 1600×900 GPU 實機圖驗收"
+        "v2.5 可擴充技能音效架構與拓寬高清晰 LoL 底部技能列：Python 物理建模原創 44.1kHz 16-bit 立體聲戰鬥 WAV（sfx_skill_slash.wav 0.290s / -2.85 dBFS 破風頻掃＋鋼鋒泛音；sfx_skill_dash.wav 0.320s / -4.73 dBFS 蹬地爆發＋疾風氣流＋甲冑輕鳴，零削波）；AudioManager 新增 SKILL_SFX_MAP 與 play_skill_sfx()（40ms 防洗頻冷卻＋防疲勞音高微變）串接 NightHero3D 成功揮砍／衝刺（冷卻中／低魔／非 ACTIVE 嚴格不誤播）；NightHeroHud 拓寬至 468×104（雙層古金框、76×76 圓頭像＋24×24 等級徽、96×96 高對比圖示、52×52 槽位、Shift 冷卻自動隱藏 12 魔耗標改顯 18px 倒數徹底零重疊、18px 翡翠血條與 15px 鈷藍魔力條，與 NightHeroHint 保持 6px 淨距）",
+        "v2.4 開局大陸縮至城主運鏡與英雄衝刺普攻系統：CameraRig.play_intro_zoom_to_citadel（zoom 52.0 停 0.45s → smootherstep 2.15s 弧線縮至主城 12.5，5 條玩家打斷路徑）；NightHero3D Shift 5.0s 冷卻位移衝刺（位移 3.2、耗魔 12、沿海滑牆驅霧、28° 前傾＋HeroDashTrail）、左鍵兩段揮砍（0.55s CD＋HeroSlashArc）與 HP 200 (2/s) / MP 100 (6/s) 預留多英雄架構",
+        "v2.2–v2.3 體積迷霧與電影式入夜／破曉演出：FogOfWar3D 5 層視差 2-Pass 域扭曲 fBM 流動迷霧與 NightLife3D 未探索微光歸零（nl_unexp_vis=0）；CameraRig smootherstep 入夜（1.45s）／破曉（1.20s）運鏡、NightHero3D 喚起舉劍（1.30s）與破曉橫劍致敬歸位（1.05s）、main.gd 四態過渡狀態機與 20s 夜幕自動破曉",
+        "v1.0–v2.1 白晝建設循環與夜幕基礎架構：8 張三色系王國卡牌（青灰探索／6 張米棕資源建築／鍛鐵緋紅三階箭塔）、3D 物理雙骰＋六角純木取消盤、4 總線 24 支原創中世紀 WAV、GLES3 按格獨立建築半透明（alpha=0.34、shared_polluted=0）與測試者模式（含迷霧開關）",
+        "全套 6 支正式測試 38223 項＋QA 獨立對抗探針 81 項全綠（12420 核心＋8982 模型/浮標＋120 物理雙骰＋16155 UI＋153 鏡頭＋393 日夜、133 檔 0 錯誤警告、41/41 腳本無損）＋ 40 張 1600×900 GPU 實機圖驗收"
       ],
-      "nextUp": "v2.4 開局大陸縮至城主運鏡、英雄 Shift 衝刺／左鍵揮砍與精簡 LoL 底部技能血藍列已通過 QA 終審交付；後續推進敵方單位／建築血量攻防實戰、箭塔夜間射擊與對手 AI",
+      "nextUp": "v2.5 可擴充英雄技能音效架構（原創揮砍／衝刺立體聲 WAV）與 468×104 高清晰 LoL 底部技能列已通過 QA 終審交付；後續推進敵方單位／建築血量攻防實戰、箭塔夜間射擊與對手 AI",
       "milestones": [
         {
           "title": "建置可攜 Godot 4.8 環境、安裝 5 項技能與遊戲構思書",
@@ -219,7 +219,7 @@
           "done": true
         },
         {
-          "title": "Phase 2.5：夜幕征戰第一步 — 英雄操控、體積迷霧、電影運鏡、衝刺揮砍與精簡 LoL 底部技能列（v2.0–v2.4）",
+          "title": "Phase 2.5：夜幕征戰第一步 — 英雄操控、體積迷霧、電影運鏡、衝刺揮砍、技能音效與高清晰 LoL 底部技能列（v2.0–v2.5）",
           "done": true
         },
         {
@@ -491,6 +491,17 @@
             "精簡版《英雄聯盟》風格底部英雄狀態與技能列（HeroHudArt + NightHeroHud）：純程式反鋸齒繪製 128×128 圓形去背騎士頭像與 3 組 64×64 技能圖示（零純白、零霓虹）；緊湊 348×86 面板錨定底部中央，左側 72×72 古銅金圓框頭像＋等級圓徽 1，右側 4 格緊湊技能槽（左鍵「闊劍揮砍」暖金亮框、Shift「騎士衝刺」魔耗 12＋垂直收斂暗遮罩與倒數秒數、2 格古銅預留空槽）與翡翠綠血條／鈷藍魔力條，NightHeroHint 精簡移至上方 6px 淨距（440×26），三解析度全方位零重疊且於破曉／白晝自動隱藏",
             "通過全套 6 支正式測試 38207 項（12420 核心＋8982 模型/浮標＋120 物理雙骰＋16149 UI＋153 鏡頭＋383 日夜）＋QA 獨立對抗探針 126 項全綠、check_godot_project.py 131 檔 0 錯誤 0 警告、check_scripts_compile.gd 41/41 與 40 張 1600×900 GPU 實機圖終審 PASS（留存 minor note：Shift 格內冷卻字 4.8 與右上魔耗標 12 可於後續微調留白）"
           ]
+        },
+        {
+          "date": "2027-01-02",
+          "version": "v2.5",
+          "title": "可擴充英雄技能音效架構（原創揮砍／衝刺 WAV）與左右拓寬 468×104 高清晰版 LoL 底部技能列",
+          "items": [
+            "原創物理建模合成兩支立體聲 44.1kHz / 16-bit PCM 戰鬥技能 WAV（零外部版權素材、零削波零頭尾爆音）：sfx_skill_slash.wav（0.290s，Peak -2.85 dBFS，寬幅破風頻掃 280→1900→520Hz＋1.4k/2.9k/4.8kHz 鋼鋒泛音）與 sfx_skill_dash.wav（0.320s，Peak -4.73 dBFS，160–200Hz 蹬地爆發＋400→2600→700Hz 疾風氣流＋銀金甲冑輕鳴），全 24 支專案 WAV 均通過 DSP 核驗與 Godot 匯入",
+            "可擴充英雄技能音效架構與防誤播串接：AudioManager 新增 SKILL_SFX_MAP（basic_attack/slash → skill_slash、dash → skill_dash）與 play_skill_sfx(skill_id, intensity)（40ms 防洗頻冷卻、SFX 總線路由、防疲勞音高微變 slash 0.92..1.09 / dash 0.96..1.05）；NightHero3D 僅於實際成功揮砍／衝刺時播音，冷卻中／魔力不足／非 ACTIVE 四大失敗情境 4/4 嚴格不誤播",
+            "左右拓寬高對比 468×104 LoL 底部英雄技能與狀態列（HeroHudArt + NightHeroHud + MedievalTheme）：三枚技能圖示升級 96×96 並大幅強化輪廓對比與明暗層次（全圖資零純白）；面板拓寬至 468×104 配深木古金雙層邊線、76×76 銳利圓形騎士頭像＋24×24 等級圓徽、52×52 技能槽＋11px 黑描邊「左鍵／Shift」徽章、18px 翡翠血條與 15px 鈷藍魔力條；Shift 冷卻中自動隱藏 12 魔耗膠囊改以 18px 大字呈現 4.8 倒數徹底零重疊（消除 v2.4 minor note）；HudController 將 NightHeroHint 上移至 -148..-122，跨三解析度保持 6px 淨距與全介面零重疊",
+            "通過全套 6 支正式測試 38223 項（12420 核心＋8982 模型/浮標＋120 物理雙骰＋16155 UI＋153 鏡頭＋393 日夜）＋QA 獨立對抗探針 81 項全綠、check_godot_project.py 133 檔 0 錯誤 0 警告、check_scripts_compile.gd 41/41 與 40 張 1600×900 GPU 實機圖終審 PASS"
+          ]
         }
       ]
     },
@@ -690,6 +701,26 @@
     }
   ],
   "recentActivity": [
+    {
+      "timestamp": "2027-01-02T16:03:00+08:00",
+      "actor": "builder",
+      "summary": "完成《骰境王國（Dice Dominion）》v2.5 三軌收尾同步、三倉庫提交與線上儀表板發佈（可擴充技能音效架構、原創揮砍／衝刺 WAV、468×104 高清晰 LoL 底部技能列與 38223 項全綠）"
+    },
+    {
+      "timestamp": "2027-01-02T16:01:00+08:00",
+      "actor": "qa",
+      "summary": "《骰境王國（Dice Dominion）》v2.5 三軌獨立終審 PASS：6 支正式測試 38223 項＋獨立對抗探針 81 項（雙 WAV DSP 零削波核驗、技能音效 4/4 防誤播、96×96 圖資零純白、三解析度 468×104 HUD 與冷卻零重疊）、133 檔零錯零警、41/41 腳本與 40 張實機圖全過"
+    },
+    {
+      "timestamp": "2027-01-02T15:56:00+08:00",
+      "actor": "designer",
+      "summary": "完成《骰境王國（Dice Dominion）》v2.5 HeroHudArt 96×96 高對比技能圖示、左右拓寬 468×104 雙層古金框 NightHeroHud（冷卻自動隱藏魔耗標配 18px 倒數零重疊）與 40 張實機圖 2× 放大終驗"
+    },
+    {
+      "timestamp": "2027-01-02T15:51:00+08:00",
+      "actor": "sound-designer",
+      "summary": "完成《骰境王國（Dice Dominion）》v2.5 物理建模原創 44.1kHz 立體聲 sfx_skill_slash.wav（0.290s / -2.85 dBFS）與 sfx_skill_dash.wav（0.320s / -4.73 dBFS）合成、零削波核驗與 Godot 解碼自測"
+    },
     {
       "timestamp": "2027-01-02T15:23:00+08:00",
       "actor": "builder",
